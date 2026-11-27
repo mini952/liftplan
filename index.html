@@ -324,7 +324,21 @@
   .pr-name { font-size:13px; font-weight:500; }
   .pr-sub { font-size:10.5px; color:var(--ink-3); }
   .pr-add { font-size:12px; color:var(--steel); font-weight:600; flex:none; }
-  .modal-foot { display:flex; align-items:center; justify-content:space-between; padding:12px 18px; border-top:1px solid var(--line); }
+  .modal-foot { display:flex; align-items:center; justify-content:space-between; padding:12px 18px; border-top:1px solid var(--line); gap:12px; }
+  /* new-exercise form + exercise-list toolbar (D-46) */
+  .exf-card { height:auto; max-height:88vh; }
+  .exf-body { padding:4px 18px 14px; overflow-y:auto; display:flex; flex-direction:column; gap:10px; }
+  .exf-l { display:flex; flex-direction:column; gap:4px; font-size:11.5px; color:var(--ink-2); font-weight:500; }
+  .exf-l input, .exf-l select, .exf-l textarea { font:inherit; font-size:13px; padding:7px 9px; border:1px solid var(--line); border-radius:8px; background:#fff; color:var(--ink); }
+  .exf-l input:focus, .exf-l select:focus, .exf-l textarea:focus { outline:2px solid rgba(49,211,208,.45); border-color:var(--accent-deep); }
+  .exf-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .exf-checks { display:flex; gap:18px; font-size:12.5px; color:var(--ink-2); }
+  .exf-hint { font-size:11px; color:var(--ink-3); margin-top:-6px; }
+  .exf-err { font-size:12.5px; color:var(--bad); background:rgba(178,58,50,.07); border:1px solid rgba(178,58,50,.25); border-radius:8px; padding:8px 10px; }
+  .ex-tools { padding:10px 12px; border-bottom:1px solid var(--line); display:flex; flex-direction:column; gap:8px; background:var(--card); }
+  .ex-tools-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .ex-pending { font-size:12px; color:var(--ink-2); background:rgba(49,211,208,.10); border:1px solid rgba(14,156,153,.35); border-radius:8px; padding:8px 10px; display:flex; flex-direction:column; gap:6px; align-items:flex-start; }
+  .ex-conflict { font-size:12px; color:var(--ink-2); background:rgba(178,58,50,.07); border:1px solid rgba(178,58,50,.3); border-radius:8px; padding:8px 10px; }
 
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
   @media (max-width: 720px) {
@@ -531,7 +545,18 @@ function parseCSV(text) {
 const DB = {};                 // parsed tables
 const IX = {};                 // indexes
 let DATA_SOURCE = "live";      // "live" | "embedded"
-let PERSONAL = { app: APP_NAME, version: 1, activeProgramId: null, exportedAt: null, programs: [], sessions: [], xp: { byMuscle: {} } };
+let PERSONAL = { app: APP_NAME, version: 1, activeProgramId: null, exportedAt: null, programs: [], sessions: [], xp: { byMuscle: {} }, customExercises: [] };
+// D-46 — exercises.csv column order (the download writes exactly this) and the allowed values (data_dictionary.csv)
+const EX_COLS = ["Exercise_ID","Exercise_Name","Category","Equipment","Tracking_Mode","Movement_Type","Rotational","Active","Description","Notes"];
+const EX_ENUMS = {
+  Category: ["Compound","Isolation","Plyometric"],
+  Equipment: ["Barbell","Dumbbell","Cables","Machine","Body weight","Other"],
+  Tracking_Mode: ["Reps","Time"],
+  Movement_Type: ["Unilateral","Bilateral","Contralateral","Ipsilateral"]
+};
+let CSV_EXERCISES = [];        // exercises.csv rows exactly as loaded
+let EX_CONFLICTS = [];         // pending exercises that clash with the CSV: [{id, name, why}]
+let exForm = null;             // add/edit exercise form state: {editId, returnTo, v:{...}, err}
 
 let currentView = "plan";
 let selected = { exercises: null, muscles: null };
@@ -569,6 +594,9 @@ async function boot() {
     } catch (e) { ok = false; DB[t] = []; }
   }
   DATA_SOURCE = anyEmbedded ? "embedded" : "live";
+  CSV_EXERCISES = DB.exercises;
+  const retired = ok ? reconcileCustomExercises() : 0;   // D-46: drop pending exercises that are now in the CSV
+  applyCustomExercises();
   buildIndexes();
 
   const note = document.getElementById("dataSourceNote");
@@ -594,6 +622,7 @@ async function boot() {
 
   wireChrome();
   render();
+  if (retired) toast(`${retired} new exercise${retired === 1 ? " is" : "s are"} now in exercises.csv, so ${retired === 1 ? "it was" : "they were"} removed from your pending list.`);
 }
 function set(id, v) { document.getElementById(id).textContent = v; }
 
@@ -890,7 +919,7 @@ function passFilters(item) {
 /* ---------- lists ---------- */
 function renderList() {
   const col = document.getElementById("listCol");
-  if (currentView === "exercises") col.innerHTML = exerciseList();
+  if (currentView === "exercises") col.innerHTML = exToolbarHTML() + exerciseList();
   else if (currentView === "muscles") col.innerHTML = muscleList();
   col.querySelectorAll(".li").forEach(el => el.onclick = () => {
     selected[currentView] = el.dataset.id;
@@ -911,7 +940,7 @@ function exerciseList() {
         <div class="li-meta">${e.Category} · ${e.Equipment}${mm ? " · main: " + esc(mm.Nickname) : ""}</div>
       </div>
       <div class="li-right">
-        ${em ? `<span class="tag steel">${em.length} muscles</span>` : `<span class="tag ghost">pending</span>`}
+        ${e._custom ? `<span class="tag" title="Not in exercises.csv yet">new</span>` : ""}${em ? `<span class="tag steel">${em.length} muscles</span>` : `<span class="tag ghost">pending</span>`}
       </div>
     </div>`;
   }).join("");
@@ -986,6 +1015,9 @@ function exerciseDetail(id) {
     <h1 class="d-title">${esc(e.Exercise_Name)}</h1>
     <div class="d-meta">${meta.map(([k,v])=>`<span class="tag">${k}: <b style="color:var(--ink)">${esc(v||"—")}</b></span>`).join("")}</div>
     ${e.Description?`<p class="d-desc">${esc(e.Description)}</p>`:""}
+    ${e._custom?`<div class="callout"><div><div class="lbl">New · not in exercises.csv yet</div>
+        <div style="margin-top:4px;color:var(--ink-2)">Kept in this browser. You can use it in plans now. To make it permanent, download it from the list, have AI add it to <span class="mono">data/exercises.csv</span>, and push.</div></div>
+        <div style="margin-left:auto;display:flex;gap:6px;flex:none"><button class="btn-ghost sm" onclick="openExerciseForm({editId:'${e.Exercise_ID}'})">Edit</button><button class="btn-ghost sm danger" onclick="deleteCustomExercise('${e.Exercise_ID}')">Delete</button></div></div>`:""}
     ${analyzed?`<div class="callout">
         <div><div class="lbl">Main mover (derived)</div><div class="big">${mm?esc(mm.Specific_Muscle):"—"}</div></div>
         <div style="margin-left:auto"><div class="lbl">Involved muscles</div><div class="big">${rows.length}</div></div>
@@ -1095,6 +1127,7 @@ function validate() {
   add("Contraction_Type in allowed set", badContr===0, badContr===0?"pass":badContr+" bad");
   add("Intensity_Source in allowed set", badSrc===0, badSrc===0?"pass":badSrc+" bad");
   add("No duplicate (Exercise, Muscle) pairs", dups===0, dups===0?"pass":dups+" dups");
+  add("New (pending) exercises don't clash with exercises.csv", EX_CONFLICTS.length===0, EX_CONFLICTS.length===0?"pass":EX_CONFLICTS.length+" clash");
 
   const fails = checks.filter(c => !c.ok).length;
   return { checks, fails, em };
@@ -1153,6 +1186,16 @@ function migratePersonal(o) {
   o.programs = Array.isArray(o.programs) ? o.programs : [];
   o.sessions = Array.isArray(o.sessions) ? o.sessions : [];        // reserved: Phase 5
   o.xp = (o.xp && o.xp.byMuscle) ? o.xp : { byMuscle: {} };         // reserved: Phase 6
+  // D-46: exercises added in-app that are not in exercises.csv yet (additive field; version stays 1)
+  o.customExercises = (Array.isArray(o.customExercises) ? o.customExercises : [])
+    .filter(x => x && /^EX\d{4,}$/.test(String(x.Exercise_ID || "")) && String(x.Exercise_Name || "").trim())
+    .map(x => {
+      const r = {}; EX_COLS.forEach(c => { r[c] = String(x[c] ?? ""); });
+      r.Rotational = r.Rotational === "True" ? "True" : "False";
+      r.Active = r.Active === "True" ? "True" : "False";
+      r.addedAt = String(x.addedAt || "");
+      return r;
+    });
   // normalise the active-program pointer so it always points at a real program
   if (!("activeProgramId" in o)) o.activeProgramId = null;
   if (o.activeProgramId && !o.programs.some(p => p.id === o.activeProgramId)) o.activeProgramId = null;
@@ -1385,6 +1428,7 @@ function pickerHTML() {
         <div class="search inline"><input id="pickerSearchInput" placeholder="Search exercises…" autocomplete="off" value="${esc(pickerSearch)}" /></div>
         <div class="filters" id="pickerChips">
           ${["Active", "Compound", "Isolation"].map(l => `<button class="chip ${pickerFilters.has(l) ? "on" : ""}" data-f="${l}">${l}</button>`).join("")}
+          <button class="chip" style="margin-left:auto" onclick="openExerciseForm({returnTo:'picker'})" title="Not in the list? Add it as a new exercise">+ New exercise</button>
         </div>
       </div>
       <div class="picker-list" id="pickerList">${pickerListHTML()}</div>
@@ -1401,14 +1445,14 @@ function pickerListHTML() {
   if (!list.length) return `<div class="ex-empty" style="padding:24px">No matches.</div>`;
   return list.map(e => `<div class="pick-row" data-id="${e.Exercise_ID}">
       <div><div class="pr-name">${esc(e.Exercise_Name)}</div>
-        <div class="pr-sub mono">${e.Exercise_ID}${e.Category ? " · " + e.Category : ""}${e.Equipment ? " · " + e.Equipment : ""}${(IX.emByEx[e.Exercise_ID] && IX.emByEx[e.Exercise_ID].length) ? "" : " · not analyzed"}</div></div>
+        <div class="pr-sub mono">${e.Exercise_ID}${e.Category ? " · " + e.Category : ""}${e.Equipment ? " · " + e.Equipment : ""}${e._custom ? " · new" : ""}${(IX.emByEx[e.Exercise_ID] && IX.emByEx[e.Exercise_ID].length) ? "" : " · not analyzed"}</div></div>
       <span class="pr-add">+ Add</span>
     </div>`).join("");
 }
 function wirePicker() {
   const s = document.getElementById("pickerSearchInput");
   if (s) { s.oninput = e => { pickerSearch = e.target.value; renderPickerList(); }; s.focus(); }
-  document.querySelectorAll("#pickerChips .chip").forEach(c => {
+  document.querySelectorAll("#pickerChips .chip[data-f]").forEach(c => {
     c.onclick = () => { const f = c.dataset.f; pickerFilters.has(f) ? pickerFilters.delete(f) : pickerFilters.add(f); c.classList.toggle("on"); renderPickerList(); };
   });
   wirePickerRows(); updatePickerCount();
@@ -1419,6 +1463,184 @@ function wirePickerRows() {
   });
 }
 function updatePickerCount() { const el = document.getElementById("pickerCount"); if (el) el.textContent = document.querySelectorAll("#pickerList .pick-row").length + " shown"; }
+
+/* ---------- D-46: exercises added in the app ----------
+   A new exercise gets the next real ID (EX0063+) and lives in PERSONAL.customExercises until the owner has
+   it added to data/exercises.csv outside the app. On load, a pending exercise whose ID is now in the CSV
+   with the same name is retired; clashes are flagged, never resolved silently. "Not analyzed" stays derived
+   from exercise_muscle rows (D-45), so a new exercise is unanalyzed by definition. */
+const normName = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+function reconcileCustomExercises() {
+  const byId = Object.fromEntries(CSV_EXERCISES.map(e => [e.Exercise_ID, e]));
+  const byName = {}; CSV_EXERCISES.forEach(e => { byName[normName(e.Exercise_Name)] = e; });
+  const keep = []; let retired = 0; EX_CONFLICTS = [];
+  for (const c of PERSONAL.customExercises) {
+    const hit = byId[c.Exercise_ID];
+    if (hit && normName(hit.Exercise_Name) === normName(c.Exercise_Name)) { retired++; continue; }
+    if (hit) EX_CONFLICTS.push({ id: c.Exercise_ID, name: c.Exercise_Name, why: `${c.Exercise_ID} is already "${hit.Exercise_Name}" in exercises.csv.` });
+    else { const same = byName[normName(c.Exercise_Name)]; if (same) EX_CONFLICTS.push({ id: c.Exercise_ID, name: c.Exercise_Name, why: `"${same.Exercise_Name}" already exists in exercises.csv as ${same.Exercise_ID}.` }); }
+    keep.push(c);
+  }
+  if (retired) { PERSONAL.customExercises = keep; savePersonal(); }
+  return retired;
+}
+function applyCustomExercises() {
+  const idTaken = new Set(CSV_EXERCISES.map(e => e.Exercise_ID));
+  DB.exercises = CSV_EXERCISES.concat(PERSONAL.customExercises.filter(c => !idTaken.has(c.Exercise_ID)).map(c => Object.assign({ _custom: true }, c)));
+}
+function refreshExercises() {
+  applyCustomExercises(); buildIndexes();
+  set("cExercises", DB.exercises.length);
+  const v = validate();
+  set("cHealth", v.fails ? v.fails + " ⚠" : "OK");
+  document.getElementById("cHealth").style.color = v.fails ? "#E4B4AC" : "#7A828F";
+}
+function nextExerciseId() {
+  let max = 0;
+  CSV_EXERCISES.concat(PERSONAL.customExercises).forEach(e => { const n = parseInt(String(e.Exercise_ID).slice(2), 10); if (n > max) max = n; });
+  return "EX" + String(max + 1).padStart(4, "0");
+}
+function exerciseUsage(id) {
+  const out = [];
+  PERSONAL.programs.forEach(p => (p.mesocycles || []).forEach(m => {
+    if (((m.microcycle && m.microcycle.days) || []).some(d => d.exercises.some(x => x.exerciseId === id))) out.push(`${p.name} › ${m.name}`);
+  }));
+  return out;
+}
+
+function openExerciseForm(opts) {
+  opts = opts || {};
+  const edit = opts.editId ? PERSONAL.customExercises.find(c => c.Exercise_ID === opts.editId) : null;
+  exForm = {
+    editId: edit ? edit.Exercise_ID : null, returnTo: opts.returnTo || null, err: "",
+    v: edit ? Object.assign({}, edit) : { Exercise_Name: "", Category: "Compound", Equipment: "Barbell", Tracking_Mode: "Reps", Movement_Type: "Bilateral", Rotational: "False", Active: "False", Description: "", Notes: "" }
+  };
+  renderExerciseForm();
+  document.getElementById("modalRoot").classList.add("show");
+  const n = document.getElementById("exf_Exercise_Name"); if (n) n.focus();
+}
+function renderExerciseForm() {
+  const f = exForm, v = f.v, id = f.editId || nextExerciseId();
+  const sel = k => `<select id="exf_${k}">${EX_ENUMS[k].map(o => `<option ${v[k] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  document.getElementById("modalRoot").innerHTML = `<div class="modal-backdrop" onclick="closeExerciseForm()"></div>
+    <div class="modal-card exf-card" role="dialog" aria-label="${f.editId ? "Edit" : "New"} exercise">
+      <div class="modal-head">
+        <div><div class="mh-title">${f.editId ? "Edit new exercise" : "New exercise"}</div><div class="mh-sub mono">${id} · not in exercises.csv yet</div></div>
+        <button class="ex-del" title="Close" onclick="closeExerciseForm()">✕</button>
+      </div>
+      <div class="exf-body">
+        <label class="exf-l">Name<input id="exf_Exercise_Name" value="${esc(v.Exercise_Name)}" placeholder="Exercise; single/both - Variation - (Equip)" autocomplete="off" onkeydown="if(event.key==='Enter')saveExerciseForm()" /></label>
+        <div class="exf-hint">Follows the data-dictionary naming format, e.g. <span class="mono">Face Pulls; both (Machine)</span>.</div>
+        <div class="exf-grid">
+          <label class="exf-l">Category${sel("Category")}</label>
+          <label class="exf-l">Equipment${sel("Equipment")}</label>
+          <label class="exf-l">Tracking${sel("Tracking_Mode")}</label>
+          <label class="exf-l">Movement${sel("Movement_Type")}</label>
+        </div>
+        <div class="exf-checks">
+          <label><input type="checkbox" id="exf_Rotational" ${v.Rotational === "True" ? "checked" : ""} /> Rotational</label>
+          <label><input type="checkbox" id="exf_Active" ${v.Active === "True" ? "checked" : ""} /> In current rotation</label>
+        </div>
+        <label class="exf-l">Description (optional)<textarea id="exf_Description" rows="2" placeholder="What the movement is and how it differs from look-alikes">${esc(v.Description)}</textarea></label>
+        <label class="exf-l">Notes (optional)<input id="exf_Notes" value="${esc(v.Notes)}" autocomplete="off" /></label>
+        ${f.err ? `<div class="exf-err">${esc(f.err)}</div>` : ""}
+      </div>
+      <div class="modal-foot">
+        <span class="muted mono" style="font-size:10.5px">Kept in this browser until it's added to exercises.csv</span>
+        <span style="display:flex;gap:8px"><button class="btn-ghost sm" onclick="closeExerciseForm()">Cancel</button><button class="btn sm" onclick="saveExerciseForm()">${f.editId ? "Save" : "Add exercise"}</button></span>
+      </div>
+    </div>`;
+}
+function readExerciseForm() {
+  const v = exForm.v, g = k => { const el = document.getElementById("exf_" + k); return el ? el.value : ""; };
+  v.Exercise_Name = g("Exercise_Name").replace(/\s+/g, " ").trim();
+  ["Category", "Equipment", "Tracking_Mode", "Movement_Type"].forEach(k => { v[k] = g(k); });
+  v.Description = g("Description").replace(/\s+/g, " ").trim();
+  v.Notes = g("Notes").replace(/\s+/g, " ").trim();
+  v.Rotational = document.getElementById("exf_Rotational").checked ? "True" : "False";
+  v.Active = document.getElementById("exf_Active").checked ? "True" : "False";
+}
+function saveExerciseForm() {
+  if (!exForm) return;
+  readExerciseForm();
+  const f = exForm, v = f.v;
+  let err = "";
+  if (!v.Exercise_Name) err = "Give the exercise a name.";
+  else {
+    const dup = DB.exercises.find(e => normName(e.Exercise_Name) === normName(v.Exercise_Name) && e.Exercise_ID !== f.editId);
+    if (dup) err = `"${dup.Exercise_Name}" already exists (${dup.Exercise_ID}). Use that one, or change the name (a different variation or equipment).`;
+  }
+  if (err) { f.err = err; renderExerciseForm(); return; }
+  let id = f.editId;
+  if (id) {
+    const c = PERSONAL.customExercises.find(x => x.Exercise_ID === id);
+    EX_COLS.slice(1).forEach(k => { c[k] = v[k]; });
+  } else {
+    id = nextExerciseId();
+    const c = { Exercise_ID: id }; EX_COLS.slice(1).forEach(k => { c[k] = v[k]; });
+    c.addedAt = new Date().toISOString().slice(0, 10);
+    PERSONAL.customExercises.push(c);
+  }
+  savePersonal();
+  reconcileCustomExercises();
+  refreshExercises();
+  const ret = f.returnTo, name = v.Exercise_Name, wasEdit = !!f.editId;
+  exForm = null;
+  if (ret === "picker" && pickerDayId) { pickerSearch = name; renderPicker(); }
+  else closePicker();
+  selected.exercises = id;
+  if (currentView === "exercises" || currentView === "plan") render();
+  toast(wasEdit ? `Saved ${name}` : `Added ${name} as ${id} (not analyzed). Download it from the Exercises tab when you're ready.`);
+}
+function closeExerciseForm() {
+  const ret = exForm && exForm.returnTo;
+  exForm = null;
+  if (ret === "picker" && pickerDayId) renderPicker(); else closePicker();
+}
+function deleteCustomExercise(id) {
+  const used = exerciseUsage(id);
+  if (used.length) { toast(`Can't delete: used in ${used.join(", ")}. Remove it from those plans first.`); return; }
+  if (!confirm("Delete this new exercise? It isn't in exercises.csv yet, so it will be gone.")) return;
+  PERSONAL.customExercises = PERSONAL.customExercises.filter(c => c.Exercise_ID !== id);
+  savePersonal(); reconcileCustomExercises(); refreshExercises();
+  selected.exercises = null; render(); toast("Deleted.");
+}
+
+/* CSV downloads (D-46): the new exercises in exercises.csv column order, and the research queue */
+function csvCell(s) { s = String(s ?? ""); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function csvText(cols, rows) { return [cols.join(",")].concat(rows.map(r => cols.map(c => csvCell(r[c])).join(","))).join("\n") + "\n"; }
+function downloadText(filename, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = filename; a.click(); URL.revokeObjectURL(a.href);
+}
+const isAnalyzed = id => !!(IX.emByEx[id] && IX.emByEx[id].length);
+function downloadNewExercises() {
+  const rows = PERSONAL.customExercises;
+  if (!rows.length) { toast("No new exercises to download."); return; }
+  downloadText(`liftplan-new-exercises-${new Date().toISOString().slice(0, 10)}.csv`, csvText(EX_COLS, rows), "text/csv");
+  toast(`Downloaded ${rows.length} new exercise${rows.length === 1 ? "" : "s"}. Have AI add them to data/exercises.csv, then push.`);
+}
+function downloadResearchQueue() {
+  const cols = ["Exercise_ID", "Exercise_Name", "Category", "Equipment", "Tracking_Mode", "Movement_Type", "Rotational", "Description", "Notes", "In_exercises_csv"];
+  const rows = DB.exercises.filter(e => !isAnalyzed(e.Exercise_ID)).map(e => Object.assign({}, e, { In_exercises_csv: e._custom ? "No" : "Yes" }));
+  downloadText(`liftplan-research-queue-${new Date().toISOString().slice(0, 10)}.csv`, csvText(cols, rows), "text/csv");
+  toast(`Downloaded the research queue (${rows.length} exercise${rows.length === 1 ? "" : "s"} without muscle data).`);
+}
+function exToolbarHTML() {
+  const n = PERSONAL.customExercises.length;
+  const queue = DB.exercises.filter(e => !isAnalyzed(e.Exercise_ID)).length;
+  return `<div class="ex-tools">
+    <div class="ex-tools-row">
+      <button class="btn sm" onclick="openExerciseForm({})">+ New exercise</button>
+      <button class="btn-ghost sm" onclick="downloadResearchQueue()" title="Every exercise with no muscle data yet, as a CSV for the analysis step">Research queue (${queue}) ↓</button>
+    </div>
+    ${n ? `<div class="ex-pending"><span><b>${n} new</b> exercise${n === 1 ? "" : "s"} not in exercises.csv yet.</span>
+        <button class="btn-ghost sm" onclick="downloadNewExercises()">Download new exercises (CSV) ↓</button>
+        <span class="muted">Then have AI add the rows to data/exercises.csv and push. They stay here until then.</span></div>` : ""}
+    ${EX_CONFLICTS.length ? `<div class="ex-conflict"><b>Needs attention</b>${EX_CONFLICTS.map(c => `<div style="margin-top:4px">${esc(c.name)} (${c.id}): ${esc(c.why)}</div>`).join("")}</div>` : ""}
+  </div>`;
+}
 
 /* ---------- export / import (real; operates on the D-33 root) ---------- */
 function exportData() {
@@ -1440,10 +1662,16 @@ function importData(e) {
       const obj = JSON.parse(reader.result);
       if (typeof obj !== "object" || obj === null || !Array.isArray(obj.programs))
         throw new Error("Not a LiftPlan data file.");
-      PERSONAL = migratePersonal(obj);
+      const incoming = migratePersonal(obj);
+      // D-46: don't silently drop pending new exercises that are in neither the file nor exercises.csv
+      const lost = PERSONAL.customExercises.filter(c => !incoming.customExercises.some(x => x.Exercise_ID === c.Exercise_ID) && !CSV_EXERCISES.some(x => x.Exercise_ID === c.Exercise_ID));
+      if (lost.length && !confirm(`Importing this file will remove ${lost.length} new exercise${lost.length === 1 ? "" : "s"} that ${lost.length === 1 ? "isn't" : "aren't"} in it or in exercises.csv yet (${lost.map(c => c.Exercise_Name).join("; ")}). Download ${lost.length === 1 ? "it" : "them"} first if you want to keep ${lost.length === 1 ? "it" : "them"}. Import anyway?`)) { e.target.value = ""; return; }
+      PERSONAL = incoming;
       planSel.mesoId = null;
+      reconcileCustomExercises();
       savePersonal();
-      if (currentView === "plan") render();
+      refreshExercises();
+      render();
       toast(`Imported ${PERSONAL.programs.length} program(s).`);
     } catch (err) { toast("Import failed: " + err.message); }
     e.target.value = "";
