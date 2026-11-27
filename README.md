@@ -19,6 +19,12 @@ panel. The heatmap, planner, and tracking come in later phases.
 
 ---
 
+## For development (AI chats and the owner)
+
+This repo holds only the app, its reference data, and the live `PROJECT_PLAN.md`. Feature specs, phase history, the owner's program exports and status notes live in the owner's separate **AI-Repo**, at `Projects/2026 01 Fitness Planning App/` ([github.com/mini952/AI-Repo](https://github.com/mini952/AI-Repo)). Before developing, read `docs/WHERE-THINGS-GO.md` there: it says which files belong in which place. Personal data never goes in this repo (it is public).
+
+---
+
 ## What's in here
 
 ```
