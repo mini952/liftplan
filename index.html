@@ -1615,17 +1615,27 @@ function downloadText(filename, text, type) {
   a.download = filename; a.click(); URL.revokeObjectURL(a.href);
 }
 const isAnalyzed = id => !!(IX.emByEx[id] && IX.emByEx[id].length);
-function downloadNewExercises() {
+function downloadNewExercises(quiet) {
   const rows = PERSONAL.customExercises;
-  if (!rows.length) { toast("No new exercises to download."); return; }
+  if (!rows.length) { if (!quiet) toast("No new exercises to download."); return 0; }
   downloadText(`liftplan-new-exercises-${new Date().toISOString().slice(0, 10)}.csv`, csvText(EX_COLS, rows), "text/csv");
-  toast(`Downloaded ${rows.length} new exercise${rows.length === 1 ? "" : "s"}. Have AI add them to data/exercises.csv, then push.`);
+  if (!quiet) toast(`Downloaded ${rows.length} new exercise${rows.length === 1 ? "" : "s"}. Have AI add them to data/exercises.csv, then push.`);
+  return rows.length;
 }
-function downloadResearchQueue() {
+function downloadResearchQueue(quiet) {
   const cols = ["Exercise_ID", "Exercise_Name", "Category", "Equipment", "Tracking_Mode", "Movement_Type", "Rotational", "Description", "Notes", "In_exercises_csv"];
   const rows = DB.exercises.filter(e => !isAnalyzed(e.Exercise_ID)).map(e => Object.assign({}, e, { In_exercises_csv: e._custom ? "No" : "Yes" }));
   downloadText(`liftplan-research-queue-${new Date().toISOString().slice(0, 10)}.csv`, csvText(cols, rows), "text/csv");
-  toast(`Downloaded the research queue (${rows.length} exercise${rows.length === 1 ? "" : "s"} without muscle data).`);
+  if (!quiet) toast(`Downloaded the research queue (${rows.length} exercise${rows.length === 1 ? "" : "s"} without muscle data).`);
+  return rows.length;
+}
+// one button, both files: the new exercises (if any) and the research queue. Chrome may ask once to allow multiple downloads.
+function downloadExerciseFiles() {
+  const nNew = downloadNewExercises(true);
+  setTimeout(() => {
+    const nQ = downloadResearchQueue(true);
+    toast((nNew ? `Downloaded ${nNew} new exercise${nNew === 1 ? "" : "s"} and the research queue (${nQ}).` : `Downloaded the research queue (${nQ}).`) + (nNew ? " Have AI add the new ones to data/exercises.csv, then push." : ""));
+  }, nNew ? 400 : 0);
 }
 function exToolbarHTML() {
   const n = PERSONAL.customExercises.length;
@@ -1633,11 +1643,10 @@ function exToolbarHTML() {
   return `<div class="ex-tools">
     <div class="ex-tools-row">
       <button class="btn sm" onclick="openExerciseForm({})">+ New exercise</button>
-      <button class="btn-ghost sm" onclick="downloadResearchQueue()" title="Every exercise with no muscle data yet, as a CSV for the analysis step">Research queue (${queue}) ↓</button>
+      <button class="btn-ghost sm" onclick="downloadExerciseFiles()" title="${n ? "Downloads two CSV files: your new exercises (for exercises.csv) and the research queue (every exercise without muscle data)" : "Downloads the research queue: every exercise without muscle data, as a CSV for the analysis step"}">${n ? `Download new exercises + research queue (${queue}) ↓` : `Download research queue (${queue}) ↓`}</button>
     </div>
     ${n ? `<div class="ex-pending"><span><b>${n} new</b> exercise${n === 1 ? "" : "s"} not in exercises.csv yet.</span>
-        <button class="btn-ghost sm" onclick="downloadNewExercises()">Download new exercises (CSV) ↓</button>
-        <span class="muted">Then have AI add the rows to data/exercises.csv and push. They stay here until then.</span></div>` : ""}
+        <span class="muted">Download both files above, then have AI add the new rows to data/exercises.csv and push. They stay here until then.</span></div>` : ""}
     ${EX_CONFLICTS.length ? `<div class="ex-conflict"><b>Needs attention</b>${EX_CONFLICTS.map(c => `<div style="margin-top:4px">${esc(c.name)} (${c.id}): ${esc(c.why)}</div>`).join("")}</div>` : ""}
   </div>`;
 }
