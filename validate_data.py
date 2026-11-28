@@ -26,6 +26,13 @@ WARNINGS (judgment calls for the reviewer):
   - Group-sourced row that is the only Group row for its muscle group (Group means a value
     shared by 2+ heads)
   - worksheet mode: very few or very many rows for one exercise, a row with no Notes
+  - worksheet mode: two exercises with the same Primary muscles at the same intensities
+  - a recognized movement pattern whose Primary rows miss the expected muscle groups
+
+RIGHT-MUSCLE CHECK (patterns.py): in worksheet mode, a Primary row in a group the movement
+pattern never works (a curl crediting the triceps, a triceps exercise crediting the biceps, a leg
+extension crediting the hamstrings) is an ERROR; --no-pattern-check skips it. --audit-patterns runs
+the same check over all analyzed exercises as warnings only.
 """
 import argparse
 import collections
@@ -195,18 +202,69 @@ def check_tables(T, rep):
                          f"{ex}: only one Group-sourced row for group {g} (Group means 2+ heads share a value)")
 
 
+def check_patterns(T, ex_ids, rep, strict):
+    """Right-muscle check: each recognized movement pattern must credit the muscle groups it should
+    (warning) and must not credit groups it never works as a Primary (error when strict, else a
+    warning). See patterns.py for the table."""
+    from patterns import EXPECT, tags_of
+    group_of = {r["Muscle_ID"]: r["Group_ID"] for r in T["muscles"]}
+    group_name = {r["Group_ID"]: r["Group_Name"] for r in T["muscle_groups"]}
+    name_of = {r["Exercise_ID"]: r["Exercise_Name"] for r in T["exercises"]}
+    prim = collections.defaultdict(set)
+    for r in T["exercise_muscle"]:
+        if r["Muscle_Role"] == "Primary":
+            prim[r["Exercise_ID"]].add(group_of.get(r["Muscle_ID"]))
+    for ex in sorted(ex_ids):
+        for tag in sorted(tags_of(name_of.get(ex, ""))):
+            rule = EXPECT.get(tag)
+            if not rule:
+                continue
+            groups = prim.get(ex, set())
+            bad = groups & rule.get("forbid", set())
+            if bad:
+                msg = (f"{ex} {name_of[ex]}: pattern '{tag}' but a Primary row is in "
+                       f"{', '.join(group_name.get(g, g) for g in sorted(bad))} (wrong muscle? see patterns.py)")
+                if strict:
+                    rep.error(msg)
+                else:
+                    rep.warn("wrong-muscle check", msg)
+            if "any" in rule and not (groups & rule["any"]):
+                rep.warn("expected muscle group missing",
+                         f"{ex} {name_of[ex]}: pattern '{tag}' expects a Primary in "
+                         f"{' / '.join(group_name.get(g, g) for g in sorted(rule['any']))}")
+
+
+def check_identical_primary(T, ex_ids, rep):
+    """Smell check: two different exercises in a worksheet with the same Primary muscles at the
+    same intensities were probably copied from each other or from an anchor."""
+    name_of = {r["Exercise_ID"]: r["Exercise_Name"] for r in T["exercises"]}
+    profile = {}
+    for ex in ex_ids:
+        profile[ex] = frozenset((r["Muscle_ID"], r["Intensity_Value"]) for r in T["exercise_muscle"]
+                                if r["Exercise_ID"] == ex and r["Muscle_Role"] == "Primary")
+    ids = sorted(ex_ids)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            if len(profile[a]) >= 2 and profile[a] == profile[b]:
+                rep.warn("identical Primary profile",
+                         f"{a} {name_of.get(a, '')} and {b} {name_of.get(b, '')} have the same Primary "
+                         f"muscles at the same intensities: check that the movements really load them "
+                         f"equally (joint position changes which part of a muscle works)")
+
+
 def check_worksheet(path, T, rep):
-    """Validate a worksheet and return the combined tables (worksheet rows appended)."""
+    """Validate a worksheet. Returns (combined tables with the worksheet rows appended, the set of
+    exercises in the worksheet)."""
     header, rows, ragged = load(path)
     if ragged:
         rep.error(f"worksheet: {ragged} row(s) have more fields than the header")
     expected = [c for c in FACT_COLS if c != "EM_ID"]
     if [c for c in header if c != "EM_ID"] != expected:
         rep.error(f"worksheet columns must be {expected} (EM_ID optional), got {header}")
-        return T
+        return T, set()
     if not rows:
         rep.error("worksheet has no rows")
-        return T
+        return T, set()
 
     ex_ids = {r["Exercise_ID"] for r in T["exercises"]}
     analyzed = {r["Exercise_ID"] for r in T["exercise_muscle"]}
@@ -230,12 +288,16 @@ def check_worksheet(path, T, rep):
     for r in rows:
         combined.append({**{c: r.get(c, "") for c in FACT_COLS}, "EM_ID": str(next_id)})
         next_id += 1
-    return {**T, "exercise_muscle": combined}
+    return {**T, "exercise_muscle": combined}, set(per_ex)
 
 
 def main():
     ap = argparse.ArgumentParser(description="Validate the LiftPlan reference CSVs.")
     ap.add_argument("--worksheet", help="CSV of new exercise_muscle rows to check before promoting")
+    ap.add_argument("--no-pattern-check", action="store_true",
+                    help="worksheet mode: skip the right-muscle and identical-profile checks")
+    ap.add_argument("--audit-patterns", action="store_true",
+                    help="also run the right-muscle check over every analyzed exercise (warnings only)")
     ap.add_argument("-v", "--verbose", action="store_true", help="list every warning")
     args = ap.parse_args()
 
@@ -249,9 +311,15 @@ def main():
         if ragged:
             rep.error(f"{t}: {ragged} row(s) have more fields than the header")
 
+    ws_ex = set()
     if args.worksheet:
-        T = check_worksheet(pathlib.Path(args.worksheet), T, rep)
+        T, ws_ex = check_worksheet(pathlib.Path(args.worksheet), T, rep)
     check_tables(T, rep)
+    if args.worksheet and not args.no_pattern_check:
+        check_patterns(T, ws_ex, rep, strict=True)
+        check_identical_primary(T, ws_ex, rep)
+    elif args.audit_patterns:
+        check_patterns(T, {r["Exercise_ID"] for r in T["exercise_muscle"]}, rep, strict=False)
 
     n_ex = len({r["Exercise_ID"] for r in T["exercise_muscle"]})
     print(f"Checked {len(T['exercises'])} exercises, {len(T['muscles'])} muscles, "

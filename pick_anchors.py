@@ -13,13 +13,15 @@ low-intensity exercise to set the scale. Output is Markdown, printed or written 
 Rules (plan process: AI-Repo docs/exercise-intake/PROCESS.md):
   - An anchor shows only its meaningful rows: intensity >= 4, or role Primary/Secondary. The 1-3
     stabilizer filler rows of the migrated seed are NOT shown and must not be copied.
-  - Anchors set the intensity SCALE, not the number of rows to write.
+  - Anchors show the intensity scale in use, not the number of rows to write. The scale ladder
+    (calibration_set.csv, owner-approved) is added to every pack so one number means one level of
+    work for every muscle and exercise; the script checks each ladder row against the data.
   - Rows added after the migrated seed (EM_ID above --seed-max-em) come from approved batches;
     they are preferred over seed rows.
   - If no analyzed exercise shares the exercise's movement pattern, it is flagged
     "NO CLOSE ANCHOR": give it extra review, and it anchors the rest once approved.
 
-Movement patterns come from the keyword table PATTERNS below. Edit it when a new kind of exercise
+Movement patterns come from the keyword table in patterns.py. Edit it when a new kind of exercise
 appears; an exercise that matches nothing is flagged "pattern not recognized".
 """
 import argparse
@@ -28,39 +30,13 @@ import pathlib
 import re
 import sys
 
-from validate_data import DATA, load
+ROOT = pathlib.Path(__file__).parent
 
-# (tag, regex on the lower-cased exercise name). An exercise can match several tags.
-PATTERNS = [
-    ("curl", r"^(?!.*(nordic|leg curl|hamstring)).*curl"),
-    ("triceps", r"tricep|pushdown|skull"),
-    ("dip", r"\bdips?\b"),
-    ("pushup", r"push[ -]?ups?"),
-    ("hpush", r"bench press|chest press|push[ -]?ups?|\bdips?\b|crossover|(?<!reverse )\bfly\b"),
-    ("overhead_press", r"overhead press|shoulder press|push press|pike"),
-    ("lateral_raise", r"lateral raise"),
-    ("squat", r"squat"),
-    ("lunge", r"lunge|split squat"),
-    ("hinge", r"deadlift|hyperextension|good morning|romanian"),
-    ("hip_thrust", r"hip thrust|glute bridge"),
-    ("nordic", r"nordic|leg curl|hamstring curl"),
-    ("leg_extension", r"leg extension"),
-    ("row", r"\brow\b"),
-    ("vertical_pull", r"pull[ -]?ups?|pulldown|chin[ -]?ups?"),
-    ("rear_delt_upper_back", r"face pull|reverse fly|shrug|kelso|rear delt"),
-    ("calf", r"calf"),
-    ("tibialis", r"tibia"),
-    ("balance", r"bosu|balance"),
-    ("core", r"crunch|leg lifts?|knee raise|knee tuck|dragon|plank|hanging|sit[ -]?up"),
-]
+from patterns import tags_of
+from validate_data import DATA, load
 
 STOP = {"both", "single", "side", "and", "the", "with", "to", "of", "barbell", "dumbbell",
         "machine", "cable", "cables", "body", "weight", "bar", "ball"}
-
-
-def tags_of(name):
-    n = name.lower()
-    return {t for t, rx in PATTERNS if re.search(rx, n)}
 
 
 def tokens_of(name):
@@ -151,21 +127,37 @@ def main():
         for p in picks:
             chosen.setdefault(p, f"closest to {ex_id}")
 
-    # Scale anchors: highest and lowest mean of each exercise's top-5 intensities.
-    def top5(ex_id):
-        v = sorted((int(r["Intensity_Value"]) for r in rows_by[ex_id]), reverse=True)[:5]
-        return sum(v) / len(v)
-    pool = sorted((i for i in rows_by if i in ex_by), key=lambda i: (top5(i), i))
-    for label, pick in (("scale: high", next((i for i in reversed(pool) if i not in chosen), None)),
-                        ("scale: low", next((i for i in pool if i not in chosen), None))):
-        if pick:
-            chosen[pick] = label
+    # Scale ladder: the owner-approved calibration set (calibration_set.csv), the same examples in
+    # every pack, so the same number means the same level of work for every muscle and exercise.
+    ladder, ladder_draft = [], False
+    cal_path = ROOT / "calibration_set.csv"
+    if cal_path.exists():
+        _, cal_rows, _ = load(cal_path)
+        fact = {(r["Exercise_ID"], r["Muscle_ID"]): r for r in em}
+        for c in cal_rows:
+            row = fact.get((c["Exercise_ID"], c["Muscle_ID"]))
+            if not row:
+                sys.exit(f"calibration_set.csv: {c['Exercise_ID']} / {c['Muscle_ID']} has no row in exercise_muscle.csv")
+            if row["Intensity_Value"] != c["Level"]:
+                sys.exit(f"calibration_set.csv: {c['Exercise_ID']} / {c['Muscle_ID']} is level {c['Level']} "
+                         f"there but {row['Intensity_Value']} in the data; fix one of them")
+            ladder.append((int(c["Level"]), c, row))
+            ladder_draft = ladder_draft or c["Approved"] != "Yes"
+        ladder.sort(key=lambda x: (-x[0], x[1]["Exercise_ID"]))
+    else:
+        print("warning: calibration_set.csv not found; the pack has no scale ladder", file=sys.stderr)
 
     out = []
     out.append(f"# Input pack: anchors{(' for ' + args.batch) if args.batch else ''}\n")
-    out.append("Anchors are already-analyzed exercises that show the intensity SCALE to use. Only each "
-               "anchor's meaningful rows are shown (intensity 4 or higher, or Primary/Secondary). "
-               "Do not copy an anchor's row count, and do not write filler rows at intensity 1-3.\n")
+    out.append("**The scale.** Intensity is how hard a muscle works in an exercise, as a share of that "
+               "muscle's own maximum, in a hard working set. One scale for every muscle and every "
+               "exercise: the same number means the same level of work, whether it is the quads in a "
+               "squat or the biceps in a curl. It is not absolute work (weight moved).\n")
+    out.append("Anchors are already-analyzed exercises of a similar movement. Only each anchor's "
+               "meaningful rows are shown (intensity 4 or higher, or Primary/Secondary). Do not copy an "
+               "anchor's row count, do not write filler rows at intensity 1-3, and do not copy an "
+               "anchor's head-by-head values: the old seed gives every head of a muscle similar values, "
+               "so differentiate heads yourself by joint position and range.\n")
     out.append("## Exercises to analyze\n")
     out.append("| ID | Name | Category | Equipment | Movement | Pattern tags | Description |")
     out.append("|---|---|---|---|---|---|---|")
@@ -179,6 +171,18 @@ def main():
         out.append("\n**Flags for the reviewer**\n")
         for i, f in flags:
             out.append(f"- {i} {ex_by[i]['Exercise_Name']}: {f}")
+    if ladder:
+        out.append("\n## Scale ladder\n")
+        out.append("The same levels on different muscles, so you can see that a 9 means the same thing "
+                   "everywhere. Use these to place every row you write."
+                   + (" **DRAFT: this calibration set is not yet approved by the owner.**" if ladder_draft else "")
+                   + "\n")
+        out.append("| Level | Muscle | In exercise | Role | Why this level |")
+        out.append("|---|---|---|---|---|")
+        for lvl, c, row in ladder:
+            out.append(f"| {lvl} | {mu_name.get(c['Muscle_ID'], c['Muscle_ID'])} | "
+                       f"{md_escape(ex_by[c['Exercise_ID']]['Exercise_Name'])} | {row['Muscle_Role']} | "
+                       f"{md_escape(c['Why'])} |")
     out.append("\n## Anchors\n")
     for a_id, why in chosen.items():
         a = ex_by[a_id]
