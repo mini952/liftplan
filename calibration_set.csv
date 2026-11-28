@@ -1,25 +1,25 @@
 Level,Exercise_ID,Muscle_ID,Approved,Why
-9,EX0023,MU0048,No,Biceps long head is the prime mover and the muscle that ends a curl set
-9,EX0017,MU0040,No,Pecs are the prime mover and the muscle that ends a bench press set
-9,EX0013,MU0008,No,Quads are the prime mover and limit a back squat
-9,EX0018,MU0029,No,Lats are the prime mover and limit a bent-over row
-9,EX0008,MU0005,No,Calf is the only mover in a machine calf raise
-9,EX0006,MU0018,No,Abs are the mover in a cable crunch
-9,EX0012,MU0037,No,Lateral deltoid is the mover in a lateral raise
-9,EX0011,MU0046,No,Triceps long head is the prime mover in an overhead extension
-9,EX0001,MU0024,No,A Stabilizer can be near-maximal: erector spinae hold the spine against a heavy deadlift
-9,EX0003,MU0002,No,Tibialis anterior is the only mover in a tibia raise
-7,EX0017,MU0046,No,Triceps long head is a major contributor to a bench press but not the limiter
-7,EX0017,MU0036,No,Anterior deltoid is a major contributor to a bench press
-7,EX0001,MU0052,No,Grip (forearm flexors) works hard in a deadlift and can limit it
-7,EX0016,MU0017,No,Adductors are a strong mover in a side lunge
-7,EX0018,MU0048,No,Biceps long head works strongly as a secondary assistant in a row
-5,EX0017,MU0043,No,Serratus anterior is a moderate assistant in a bench press
-5,EX0012,MU0032,No,Supraspinatus is a moderate contributor in a lateral raise
-5,EX0013,MU0017,No,Adductors give moderate stabilization in a back squat
-5,EX0023,MU0052,No,Forearm flexors give moderate grip work in a curl
-5,EX0002,MU0038,No,Posterior deltoid gives moderate stabilization in a pull-up
-3,EX0011,MU0052,No,Light grip work on a cable handle
-3,EX0012,MU0035,No,Rotator cuff centering the shoulder: noticeable but light
-3,EX0017,MU0030,No,Rhomboids support the shoulder blades on the bench: light
-3,EX0008,MU0024,No,Spine support while standing for a calf raise: light
+9,EX0023,MU0048,Yes,Biceps long head is the prime mover and the muscle that ends a curl set
+9,EX0017,MU0040,Yes,Pecs are the prime mover and the muscle that ends a bench press set
+9,EX0013,MU0008,Yes,Quads are the prime mover and limit a back squat
+9,EX0018,MU0029,Yes,Lats are the prime mover and limit a bent-over row
+9,EX0008,MU0005,Yes,Calf is the only mover in a machine calf raise
+9,EX0006,MU0018,Yes,Abs are the mover in a cable crunch
+9,EX0012,MU0037,Yes,Lateral deltoid is the mover in a lateral raise
+9,EX0011,MU0046,Yes,Triceps long head is the prime mover in an overhead extension
+9,EX0001,MU0024,Yes,A Stabilizer can be near-maximal: erector spinae hold the spine against a heavy deadlift
+9,EX0003,MU0002,Yes,Tibialis anterior is the only mover in a tibia raise
+7,EX0017,MU0046,Yes,Triceps long head is a major contributor to a bench press but not the limiter
+7,EX0017,MU0036,Yes,Anterior deltoid is a major contributor to a bench press
+7,EX0001,MU0052,Yes,Grip (forearm flexors) works hard in a deadlift and can limit it
+7,EX0016,MU0017,Yes,Adductors are a strong mover in a side lunge
+7,EX0018,MU0048,Yes,Biceps long head works strongly as a secondary assistant in a row
+5,EX0017,MU0043,Yes,Serratus anterior is a moderate assistant in a bench press
+5,EX0012,MU0032,Yes,Supraspinatus is a moderate contributor in a lateral raise
+5,EX0013,MU0017,Yes,Adductors give moderate stabilization in a back squat
+5,EX0023,MU0052,Yes,Forearm flexors give moderate grip work in a curl
+5,EX0002,MU0038,Yes,Posterior deltoid gives moderate stabilization in a pull-up
+3,EX0011,MU0052,Yes,Light grip work on a cable handle
+3,EX0012,MU0035,Yes,Rotator cuff centering the shoulder: noticeable but light
+3,EX0017,MU0030,Yes,Rhomboids support the shoulder blades on the bench: light
+3,EX0008,MU0024,Yes,Spine support while standing for a calf raise: light
