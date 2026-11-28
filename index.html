@@ -225,6 +225,12 @@
     box-shadow: var(--shadow); transition: transform .25s ease; z-index: 50;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
+  /* Sticky variant: sits above the ordinary toast, stays until closed with the x (top right). */
+  .toast-sticky { bottom: 68px; max-width: min(560px, calc(100vw - 32px)); padding-right: 38px; line-height: 1.4; }
+  .toast-sticky:not(.show) { visibility: hidden; }
+  .toast-x { position: absolute; top: 4px; right: 8px; background: none; border: 0; color: #fff; opacity: .7;
+    font-size: 18px; line-height: 1; cursor: pointer; padding: 2px 4px; }
+  .toast-x:hover, .toast-x:focus-visible { opacity: 1; }
 
   /* ---------- Planner (Phase 2) ---------- */
   .planner { padding: 22px 28px 40px; overflow-y: auto; height: 100%; }
@@ -488,6 +494,7 @@
   </main>
 </div>
 <div class="toast" id="toast"></div>
+<div class="toast toast-sticky" id="toastSticky" role="status"><span class="toast-msg"></span><button class="toast-x" type="button" aria-label="Dismiss message" title="Dismiss">&times;</button></div>
 <div class="modal-root" id="modalRoot"></div>
 
 <script>
@@ -622,7 +629,7 @@ async function boot() {
 
   wireChrome();
   render();
-  if (retired) toast(`${retired} new exercise${retired === 1 ? " is" : "s are"} now in exercises.csv, so ${retired === 1 ? "it was" : "they were"} removed from your pending list.`);
+  if (retired) toast(`${retired} new exercise${retired === 1 ? " is" : "s are"} now in exercises.csv, so ${retired === 1 ? "it was" : "they were"} removed from your pending list.`, { sticky: true });
 }
 function set(id, v) { document.getElementById(id).textContent = v; }
 
@@ -1691,7 +1698,13 @@ function importData(e) {
 /* ---------- utils ---------- */
 function esc(s){ return String(s??"").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 let toastT;
-function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3200); }
+/* Sticky toast: stays until the user closes it with the x. Use toast(msg, {sticky:true}) for results the
+   user needs to read; ordinary toasts still fade after a few seconds and don't replace a sticky one. */
+const toastStickyEl = document.getElementById("toastSticky");
+toastStickyEl.querySelector(".toast-x").onclick = () => toastStickyEl.classList.remove("show");
+function toast(msg, opts){
+  if (opts && opts.sticky) { toastStickyEl.querySelector(".toast-msg").textContent = msg; toastStickyEl.classList.add("show"); return; }
+  const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),3200); }
 
 boot();
 </script>
