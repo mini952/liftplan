@@ -92,6 +92,8 @@ def main():
     ap.add_argument("--per-exercise", type=int, default=2, help="close anchors per exercise (default 2)")
     ap.add_argument("--seed-max-em", type=int, default=1250,
                     help="highest EM_ID of the migrated seed; rows above it are approved-batch rows")
+    ap.add_argument("--allow-missing-description", action="store_true",
+                    help="build the pack even if an exercise has no Description (tests only)")
     ap.add_argument("--out", help="write Markdown here instead of printing")
     args = ap.parse_args()
 
@@ -111,6 +113,11 @@ def main():
     already = [i for i in args.ids if i in rows_by]
     if already:
         sys.exit(f"already analyzed (re-analysis is Phase 8): {', '.join(already)}")
+    no_desc = [i for i in args.ids if not ex_by[i]["Description"].strip()]
+    if no_desc and not args.allow_missing_description:
+        sys.exit("no Description yet for: " + ", ".join(f"{i} ({ex_by[i]['Exercise_Name']})" for i in no_desc)
+                 + "\nRun the setup interview first (PROCESS.md step 1a) and save the approved "
+                   "Descriptions in data/exercises.csv. A scorer must not guess how an exercise is done.")
 
     def approved(ex_id):
         return any(int(r["EM_ID"]) > args.seed_max_em for r in rows_by[ex_id])
