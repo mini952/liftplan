@@ -1249,3 +1249,10 @@ EM_ID,Exercise_ID,Muscle_ID,Muscle_Role,Intensity_Value,Intensity_Source,Contrac
 1248,EX0025,MU0008,Stabilizer,1,Group,Isometric,Minimal knee stabilization in standing.
 1249,EX0025,MU0009,Stabilizer,1,Group,Isometric,Minimal knee stabilization in standing.
 1250,EX0025,MU0010,Stabilizer,1,Group,Isometric,Minimal knee stabilization in standing.
+1251,EX0044,MU0048,Primary,9,Specific,Isotonic,Prime mover; shoulder extended behind torso puts long head in a lengthened position and it ends the set
+1252,EX0044,MU0049,Primary,7,Specific,Isotonic,Strong elbow flexor and supinator but less stretched than long head with shoulder extended; long head biased
+1253,EX0044,MU0050,Primary,7,Specific,Isotonic,Pure elbow flexor with supinated grip; works hard but biceps limit the set
+1254,EX0044,MU0056,Secondary,5,Specific,Isotonic,Assists elbow flexion; less with supinated grip and slow controlled curl
+1255,EX0044,MU0052,Stabilizer,5,Specific,Isometric,"Grip on dumbbells, moderate as in other dumbbell curls"
+1256,EX0044,MU0053,Stabilizer,3,Specific,Isometric,Keeps wrist neutral under load; light
+1257,EX0044,MU0036,Stabilizer,3,Specific,Isometric,Resists the load pulling the shoulder into extension at the bottom; back on the bench limits it
