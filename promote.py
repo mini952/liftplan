@@ -55,8 +55,11 @@ def main():
         w = csv.DictWriter(f, fieldnames=header, lineterminator="\n")
         w.writerows(new)
     subprocess.run([sys.executable, str(ROOT / "build_preview.py")], check=True)
-    subprocess.run(["node", str(ROOT / "_test.js")], check=True)
     subprocess.run([sys.executable, str(ROOT / "validate_data.py")], check=True)
+    try:
+        subprocess.run(["node", str(ROOT / "_test.js")], check=True)
+    except FileNotFoundError:
+        print("WARNING: node not found, so _test.js did NOT run. Run it before pushing.")
     print("Applied. Review `git diff --stat`, then commit (do not push without the owner's yes).")
 
 

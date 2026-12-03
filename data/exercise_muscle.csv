@@ -1256,3 +1256,29 @@ EM_ID,Exercise_ID,Muscle_ID,Muscle_Role,Intensity_Value,Intensity_Source,Contrac
 1255,EX0044,MU0052,Stabilizer,5,Specific,Isometric,"Grip on dumbbells, moderate as in other dumbbell curls"
 1256,EX0044,MU0053,Stabilizer,3,Specific,Isometric,Keeps wrist neutral under load; light
 1257,EX0044,MU0036,Stabilizer,3,Specific,Isometric,Resists the load pulling the shoulder into extension at the bottom; back on the bench limits it
+1258,EX0040,MU0045,Primary,9,Specific,Isotonic,Lateral head drives full elbow extension and is least affected by shoulder position; ends the set.
+1259,EX0040,MU0047,Primary,8,Specific,Isotonic,Medial head works through the whole range of the pinned-elbow pushdown.
+1260,EX0040,MU0046,Primary,7,Specific,Isotonic,Long head contributes but shoulder is extended with elbow behind torso so it is shortened at the shoulder and less effective than overhead.
+1261,EX0040,MU0052,Stabilizer,4,Specific,Isometric,Neutral grip on a single rope end under cable tension.
+1262,EX0040,MU0053,Stabilizer,3,Specific,Isometric,Wrist neutral hold on the rope; light.
+1263,EX0040,MU0038,Stabilizer,4,Specific,Isometric,Holds the elbow back in shoulder extension against the cable pull.
+1264,EX0040,MU0029,Stabilizer,4,Specific,Isometric,Holds the upper arm pinned behind the ribs against the cable pull.
+1265,EX0040,MU0020,Stabilizer,4,Specific,Isometric,Anti-rotation of the trunk; free hand unsupported (single arm).
+1266,EX0040,MU0021,Stabilizer,4,Specific,Isometric,Anti-rotation of the trunk; free hand unsupported (single arm).
+1267,EX0040,MU0022,Stabilizer,3,Specific,Isometric,Bracing while leaning forward; a little lower than the both-arms anchor since the anti-rotation load is carried by obliques.
+1268,EX0040,MU0024,Stabilizer,3,Specific,Isometric,Holds the 10-20 degree forward lean.
+1269,EX0068,MU0046,Primary,9,Specific,Isotonic,Long head is lengthened by the overhead arm and is the prime mover and limiter.
+1270,EX0068,MU0045,Primary,7,Specific,Isotonic,Lateral head is a strong contributor but not the limiter in the stretched overhead position.
+1271,EX0068,MU0047,Primary,7,Specific,Isotonic,Medial head is a strong contributor through the full elbow extension.
+1272,EX0068,MU0052,Stabilizer,4,Specific,Isometric,Grip on a dumbbell handle with palm in.
+1273,EX0068,MU0053,Stabilizer,3,Specific,Isometric,Wrist held neutral under dumbbell load; light.
+1274,EX0068,MU0043,Stabilizer,4,Specific,Isometric,Holds the shoulder blade upwardly rotated with the arm overhead under load.
+1275,EX0068,MU0026,Stabilizer,3,Specific,Isometric,Assists upward rotation of the scapula with the arm overhead.
+1276,EX0068,MU0028,Stabilizer,3,Specific,Isometric,Controls the scapula with the arm overhead.
+1277,EX0068,MU0036,Stabilizer,3,Specific,Isometric,Holds the upper arm vertical overhead.
+1278,EX0068,MU0035,Stabilizer,3,Specific,Isometric,Centres the shoulder with the loaded overhead arm.
+1279,EX0068,MU0032,Stabilizer,3,Specific,Isometric,Centres the shoulder with the loaded overhead arm.
+1280,EX0068,MU0018,Stabilizer,4,Specific,Isometric,Anti-extension with ribs down under an overhead load.
+1281,EX0068,MU0020,Stabilizer,3,Specific,Isometric,Anti-lateral flexion with a unilateral overhead load.
+1282,EX0068,MU0022,Stabilizer,3,Specific,Isometric,Bracing for an upright overhead load.
+1283,EX0068,MU0024,Stabilizer,3,Specific,Isometric,Upright spine support under an overhead load.
