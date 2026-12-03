@@ -1413,3 +1413,28 @@ EM_ID,Exercise_ID,Muscle_ID,Muscle_Role,Intensity_Value,Intensity_Source,Contrac
 1412,EX0055,MU0053,Stabilizer,3,Specific,Isometric,Wrist stability under bar
 1413,EX0055,MU0056,Stabilizer,3,Specific,Isometric,Elbow and grip support
 1414,EX0055,MU0022,Stabilizer,3,Specific,Isometric,Bracing on bench
+1415,EX0064,MU0036,Primary,9,Specific,Isotonic,Shoulder-dominant press with near-vertical torso; front delt drives the press and ends the set
+1416,EX0064,MU0045,Primary,7,Specific,Isotonic,Elbow extension through deep range; strong but delts limit first
+1417,EX0064,MU0047,Primary,7,Specific,Isotonic,Elbow extension through full depth to the floor
+1418,EX0064,MU0046,Primary,7,Specific,Isotonic,Elbow extension with shoulder flexed overhead-ish; long head lengthened at bottom so works well
+1419,EX0064,MU0039,Primary,6,Specific,Isotonic,Clavicular pec assists shoulder flexion in high-angle press; below delts
+1420,EX0064,MU0040,Secondary,4,Specific,Isotonic,Mid pec minor help; line of push is near vertical
+1421,EX0064,MU0041,Secondary,3,Specific,Isotonic,Lower fibres little work at near-vertical torso
+1422,EX0064,MU0037,Secondary,5,Specific,Isotonic,Assists press; tucked elbows (20-30 deg) keep it moderate
+1423,EX0064,MU0043,Secondary,6,Specific,Isotonic,Protraction and upward rotation of scapula in overhead-style press
+1424,EX0064,MU0026,Secondary,6,Specific,Isotonic,Upper trap elevates and upwardly rotates scapula as arms push overhead
+1425,EX0064,MU0028,Stabilizer,4,Specific,Isometric,Controls scapula under load at depth
+1426,EX0064,MU0027,Stabilizer,3,Specific,Isometric,Light scapular control
+1427,EX0064,MU0030,Stabilizer,3,Specific,Isometric,Light scapular support
+1428,EX0064,MU0042,Stabilizer,3,Specific,Isotonic,Light scapular control under load
+1429,EX0064,MU0032,Stabilizer,5,Specific,Isometric,Centers humeral head in loaded overhead-style press
+1430,EX0064,MU0035,Stabilizer,4,Specific,Isometric,Cuff centering under bodyweight load on shoulders
+1431,EX0064,MU0033,Stabilizer,3,Specific,Isometric,Anterior cuff stability at depth
+1432,EX0064,MU0034,Stabilizer,3,Specific,Isometric,Light cuff centering
+1433,EX0064,MU0031,Stabilizer,3,Specific,Isometric,Light scapular elevation support
+1434,EX0064,MU0018,Stabilizer,4,Specific,Isometric,Holds piked trunk position against load
+1435,EX0064,MU0022,Stabilizer,4,Specific,Isometric,Bracing in pike
+1436,EX0064,MU0020,Stabilizer,3,Specific,Isometric,Light anti-rotation
+1437,EX0064,MU0024,Stabilizer,3,Specific,Isometric,Holds spine neutral in pike
+1438,EX0064,MU0052,Stabilizer,3,Specific,Isometric,Light grip/wrist support on floor
+1439,EX0064,MU0053,Stabilizer,3,Specific,Isometric,Wrist extension holds hand position under load
