@@ -23,3 +23,22 @@ Level,Exercise_ID,Muscle_ID,Approved,Why
 3,EX0012,MU0035,Yes,Rotator cuff centering the shoulder: noticeable but light
 3,EX0017,MU0030,Yes,Rhomboids support the shoulder blades on the bench: light
 3,EX0008,MU0024,Yes,Spine support while standing for a calf raise: light
+9,EX0057,MU0014,Yes,The glutes are the only mover in a hip thrust and end the set
+9,EX0053,MU0013,Yes,The hamstrings lower the whole body against gravity and end the set
+9,EX0032,MU0038,Yes,The rear delt is the sole mover in a reverse fly
+9,EX0028,MU0006,Yes,With the knee bent the soleus does the work and limits the set
+9,EX0043,MU0055,Yes,The hip flexors lift both legs and end the set
+9,EX0047,MU0027,Yes,The mid trapezius pulls the shoulder blades back and ends the set
+7,EX0026,MU0014,Yes,"A major contributor to a front squat, but the quads limit it"
+7,EX0052,MU0013,Yes,The hamstrings work hard assisting the glutes and low back
+7,EX0032,MU0030,Yes,"A strong assistant in a reverse fly, limited by the rear delt"
+7,EX0058,MU0028,Yes,"Works hard in the shoulder-blade pull, not the limiter"
+7,EX0061,MU0034,Yes,Strong external rotation in the W finish of a face pull
+7,EX0042,MU0054,Yes,"Works hard as a hip flexor, behind the psoas and rectus femoris"
+5,EX0059,MU0015,Yes,Moderate pelvic stabilization in a glute-focused belt squat
+5,EX0034,MU0022,Yes,Moderate bracing: clearly working but would not end the set
+5,EX0056,MU0006,Yes,Moderate assistance in a split squat
+3,EX0063,MU0015,Yes,Light hip stabilization in a goblet squat
+3,EX0026,MU0013,Yes,Light hamstring support in a front squat
+3,EX0068,MU0026,Yes,Light shoulder support in an overhead extension
+3,EX0031,MU0055,Yes,Light hip-flexor hold of the free leg on the Bosu
