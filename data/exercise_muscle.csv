@@ -1930,3 +1930,24 @@ EM_ID,Exercise_ID,Muscle_ID,Muscle_Role,Intensity_Value,Intensity_Source,Contrac
 1929,EX0053,MU0045,Secondary,4,Specific,Isotonic,Catch and push-off elbow extension
 1930,EX0053,MU0047,Secondary,4,Specific,Isotonic,Catch and push-off elbow extension
 1931,EX0053,MU0046,Secondary,3,Specific,Isotonic,Catch and push-off; shoulder near neutral so long head less
+1932,EX0058,MU0030,Primary,9,Specific,Isotonic,Rhomboids retract scapula with arms hanging straight down
+1933,EX0058,MU0027,Primary,8,Specific,Isotonic,Mid trap retracts scapula
+1934,EX0058,MU0028,Primary,7,Specific,Isotonic,Low trap depresses; vertical arm line favours down component
+1935,EX0058,MU0026,Secondary,3,Specific,Isotonic,High trap partly retracts; no shrug
+1936,EX0058,MU0052,Stabilizer,4,Specific,Isometric,Grip on straight bar
+1937,EX0058,MU0038,Stabilizer,3,Specific,Isometric,Rear delt holds arms against scapular movement
+1938,EX0058,MU0029,Stabilizer,3,Specific,Isometric,Lats assist scapular depression lightly
+1939,EX0058,MU0035,Stabilizer,3,Specific,Isometric,Cuff centres shoulder
+1940,EX0057,MU0014,Primary,9,Specific,Isotonic,Prime mover; full hip extension with hard squeeze at top; glutes end the set
+1941,EX0057,MU0015,Stabilizer,5,Specific,Isometric,Holds feet and knees aligned; assists hip extension fibers
+1942,EX0057,MU0016,Stabilizer,4,Specific,Isometric,Pelvis and knee alignment; light to moderate
+1943,EX0057,MU0011,Secondary,5,Specific,Isotonic,Hip extension assist; knees at 90 deg at top keeps hamstrings shortened and less effective
+1944,EX0057,MU0012,Secondary,5,Specific,Isotonic,Hip extension assist; shortened at knee so moderate
+1945,EX0057,MU0013,Secondary,6,Specific,Isotonic,Long head hip extension assist; slightly above medial hamstrings
+1946,EX0057,MU0017,Secondary,5,Specific,Isotonic,Adductor magnus assists hip extension
+1947,EX0057,MU0008,Stabilizer,4,Specific,Isometric,Holds 90 deg knee angle under load
+1948,EX0057,MU0009,Stabilizer,4,Specific,Isometric,Holds knee angle under load
+1949,EX0057,MU0010,Stabilizer,4,Specific,Isometric,Holds knee angle under load
+1950,EX0057,MU0024,Stabilizer,4,Specific,Isometric,Holds neutral spine against load; no spinal movement
+1951,EX0057,MU0018,Stabilizer,4,Specific,Isometric,Ribs down and chin tucked cue; resists rib flare and lumbar extension
+1952,EX0057,MU0022,Stabilizer,3,Specific,Isometric,Bracing for ribs-down position
