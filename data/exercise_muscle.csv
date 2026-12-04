@@ -1438,3 +1438,231 @@ EM_ID,Exercise_ID,Muscle_ID,Muscle_Role,Intensity_Value,Intensity_Source,Contrac
 1437,EX0064,MU0024,Stabilizer,3,Specific,Isometric,Holds spine neutral in pike
 1438,EX0064,MU0052,Stabilizer,3,Specific,Isometric,Light grip/wrist support on floor
 1439,EX0064,MU0053,Stabilizer,3,Specific,Isometric,Wrist extension holds hand position under load
+1440,EX0026,MU0007,Primary,8,Specific,Isotonic,"Knee extensor; two-joint, hip stays flexed so slightly below vastus group"
+1441,EX0026,MU0008,Primary,9,Specific,Isotonic,"Prime mover, upright torso and deep range keep knee extension dominant"
+1442,EX0026,MU0009,Primary,9,Specific,Isotonic,"Prime mover, upright torso and deep range keep knee extension dominant"
+1443,EX0026,MU0010,Primary,9,Specific,Isotonic,"Prime mover, upright torso and deep range keep knee extension dominant"
+1444,EX0026,MU0014,Primary,7,Specific,Isotonic,Hip extension out of the hole; upright torso lowers share vs back squat
+1445,EX0026,MU0015,Secondary,4,Specific,Isotonic,"Pelvis control and hip extension help, bilateral stance"
+1446,EX0026,MU0016,Secondary,3,Specific,Isotonic,Light assist to GMed in stance
+1447,EX0026,MU0017,Secondary,6,Specific,Isotonic,Adductor magnus assists hip extension at depth; deep range
+1448,EX0026,MU0011,Secondary,3,Specific,Isotonic,Hips and knees flex together so hamstrings stay near length; light
+1449,EX0026,MU0012,Secondary,3,Specific,Isotonic,As SM
+1450,EX0026,MU0013,Secondary,3,Specific,Isotonic,As SM
+1451,EX0026,MU0024,Stabilizer,8,Specific,Isometric,Holds upright spine against anterior load; common limiter in front squat
+1452,EX0026,MU0018,Stabilizer,5,Specific,Isometric,Anti-extension bracing against front-loaded bar
+1453,EX0026,MU0020,Stabilizer,5,Specific,Isometric,Bracing
+1454,EX0026,MU0021,Stabilizer,5,Specific,Isometric,Bracing
+1455,EX0026,MU0022,Stabilizer,6,Specific,Isometric,Intra-abdominal pressure with no belt
+1456,EX0026,MU0025,Stabilizer,4,Specific,Isometric,Pelvis and spine support
+1457,EX0026,MU0026,Stabilizer,4,Specific,Isometric,Holds elbows high and bar on delts
+1458,EX0026,MU0027,Stabilizer,5,Specific,Isometric,Scapular retraction keeps rack and elbows up
+1459,EX0026,MU0028,Stabilizer,3,Specific,Isometric,Scapular depression support
+1460,EX0026,MU0030,Stabilizer,5,Specific,Isometric,Retraction keeps elbows high
+1461,EX0026,MU0036,Stabilizer,5,Specific,Isometric,"Shelf for bar and elbow height, isometric"
+1462,EX0026,MU0038,Stabilizer,3,Specific,Isometric,Holds elbows up
+1463,EX0026,MU0052,Stabilizer,4,Specific,Isometric,Clean grip finger and wrist hold; light as bar rests on delts
+1464,EX0026,MU0002,Stabilizer,4,Specific,Isometric,Controls shin angle in deep dorsiflexion; raised heels lower demand
+1465,EX0026,MU0006,Secondary,4,Specific,Isometric,Holds shin over foot at depth
+1466,EX0026,MU0005,Secondary,3,Specific,Isometric,Minor ankle and knee assist
+1467,EX0063,MU0007,Primary,7,Specific,Isotonic,"Knee extensor; lighter load, quads still the main limiter"
+1468,EX0063,MU0008,Primary,8,Specific,Isotonic,"Prime mover; load is light so arms or upper back can compete, hence 8"
+1469,EX0063,MU0009,Primary,8,Specific,Isotonic,"Prime mover; load is light so arms or upper back can compete, hence 8"
+1470,EX0063,MU0010,Primary,8,Specific,Isotonic,"Prime mover; load is light so arms or upper back can compete, hence 8"
+1471,EX0063,MU0014,Primary,6,Specific,Isotonic,Hip extension; upright goblet posture
+1472,EX0063,MU0015,Secondary,3,Specific,Isotonic,Pelvis control
+1473,EX0063,MU0017,Secondary,5,Specific,Isotonic,Adductor magnus assists at depth
+1474,EX0063,MU0011,Secondary,3,Specific,Isotonic,"Light, hips and knees flex together"
+1475,EX0063,MU0012,Secondary,3,Specific,Isotonic,As SM
+1476,EX0063,MU0013,Secondary,3,Specific,Isotonic,As SM
+1477,EX0063,MU0024,Stabilizer,5,Specific,Isometric,Holds upright posture with front-held load
+1478,EX0063,MU0018,Stabilizer,5,Specific,Isometric,Anti-extension against front load
+1479,EX0063,MU0020,Stabilizer,4,Specific,Isometric,Bracing
+1480,EX0063,MU0021,Stabilizer,4,Specific,Isometric,Bracing
+1481,EX0063,MU0022,Stabilizer,5,Specific,Isometric,Bracing
+1482,EX0063,MU0025,Stabilizer,3,Specific,Isometric,Light pelvis support
+1483,EX0063,MU0036,Stabilizer,4,Specific,Isometric,"Holds load against chest, isometric"
+1484,EX0063,MU0048,Stabilizer,5,Specific,Isometric,"Elbows flexed holding the dumbbell, isometric"
+1485,EX0063,MU0049,Stabilizer,5,Specific,Isometric,As long head
+1486,EX0063,MU0050,Stabilizer,4,Specific,Isometric,Elbow flexion hold
+1487,EX0063,MU0052,Stabilizer,5,Specific,Isometric,Grip on one dumbbell or kettlebell held up
+1488,EX0063,MU0026,Stabilizer,3,Specific,Isometric,Supports load and shoulder girdle
+1489,EX0063,MU0027,Stabilizer,3,Specific,Isometric,Scapular support
+1490,EX0063,MU0030,Stabilizer,3,Specific,Isometric,Scapular support
+1491,EX0063,MU0002,Stabilizer,3,Specific,Isometric,"Shin control, flat feet"
+1492,EX0063,MU0006,Secondary,3,Specific,Isometric,Ankle stability
+1493,EX0054,MU0007,Primary,8,Specific,Isotonic,"Knee extensor; knees travel forward, free torso so quads dominate"
+1494,EX0054,MU0008,Primary,9,Specific,Isotonic,"Prime mover and set limiter; no spinal load, knees forward bias quads"
+1495,EX0054,MU0009,Primary,9,Specific,Isotonic,"Prime mover and set limiter; no spinal load, knees forward bias quads"
+1496,EX0054,MU0010,Primary,9,Specific,Isotonic,"Prime mover and set limiter; no spinal load, knees forward bias quads"
+1497,EX0054,MU0014,Primary,6,Specific,Isotonic,Hip extension from deep position; upright torso
+1498,EX0054,MU0015,Secondary,3,Specific,Isotonic,Light pelvis control
+1499,EX0054,MU0017,Secondary,5,Specific,Isotonic,Adductor magnus assists at depth
+1500,EX0054,MU0011,Secondary,3,Specific,Isotonic,Light
+1501,EX0054,MU0012,Secondary,3,Specific,Isotonic,Light
+1502,EX0054,MU0013,Secondary,3,Specific,Isotonic,Light
+1503,EX0054,MU0024,Stabilizer,3,Specific,Isometric,Belt carries load at hips; light spine posture only
+1504,EX0054,MU0018,Stabilizer,3,Specific,Isometric,Light bracing
+1505,EX0054,MU0022,Stabilizer,3,Specific,Isometric,Light bracing
+1506,EX0054,MU0002,Stabilizer,4,Specific,Isometric,Shin angle control with knees forward
+1507,EX0054,MU0006,Secondary,4,Specific,Isometric,Holds shin and ankle with knees forward
+1508,EX0054,MU0005,Secondary,3,Specific,Isometric,Minor ankle assist
+1509,EX0059,MU0007,Primary,6,Specific,Isotonic,Two-joint; more hip flexion reduces its knee extension role
+1510,EX0059,MU0008,Primary,8,Specific,Isotonic,Major contributor; wider stance and hip hinge shift work to glutes
+1511,EX0059,MU0009,Primary,8,Specific,Isotonic,Major contributor; wider stance and hip hinge shift work to glutes
+1512,EX0059,MU0010,Primary,8,Specific,Isotonic,Major contributor; wider stance and hip hinge shift work to glutes
+1513,EX0059,MU0014,Primary,8,Specific,Isotonic,Hip hinge and extension from deep position; chest lean shifts work here
+1514,EX0059,MU0015,Secondary,5,Specific,Isotonic,Wider stance adds hip extension and abduction demand
+1515,EX0059,MU0016,Secondary,4,Specific,Isotonic,Assists GMed
+1516,EX0059,MU0017,Secondary,7,Specific,Isotonic,Wide stance and deep hip flexion bring adductor magnus in strongly
+1517,EX0059,MU0011,Secondary,4,Specific,Isotonic,Hinge raises hip extension role
+1518,EX0059,MU0012,Secondary,4,Specific,Isotonic,As SM
+1519,EX0059,MU0013,Secondary,4,Specific,Isotonic,As SM
+1520,EX0059,MU0024,Stabilizer,4,Specific,Isometric,Holds forward-leaned torso; belt unloads spine
+1521,EX0059,MU0018,Stabilizer,3,Specific,Isometric,Light bracing
+1522,EX0059,MU0022,Stabilizer,3,Specific,Isometric,Light bracing
+1523,EX0059,MU0002,Stabilizer,3,Specific,Isometric,Shin control
+1524,EX0059,MU0006,Secondary,3,Specific,Isometric,Ankle stability
+1525,EX0059,MU0005,Secondary,3,Specific,Isometric,Minor ankle assist
+1526,EX0056,MU0007,Primary,8,Specific,Isotonic,Knee extensor in front leg; rear leg stays short so mostly front leg
+1527,EX0056,MU0008,Primary,9,Specific,Isotonic,"Front leg prime mover, near vertical shin keeps quads dominant"
+1528,EX0056,MU0009,Primary,9,Specific,Isotonic,"Front leg prime mover, near vertical shin keeps quads dominant"
+1529,EX0056,MU0010,Primary,9,Specific,Isotonic,"Front leg prime mover, near vertical shin keeps quads dominant"
+1530,EX0056,MU0014,Primary,7,Specific,Isotonic,Front-leg hip extension from deep stretched position
+1531,EX0056,MU0015,Secondary,6,Specific,Isotonic,Single-leg pelvis control plus hip extension
+1532,EX0056,MU0016,Secondary,5,Specific,Isotonic,Single-leg pelvis control
+1533,EX0056,MU0017,Secondary,5,Specific,Isotonic,Adductor magnus assists hip extension; frontal plane control
+1534,EX0056,MU0011,Secondary,4,Specific,Isotonic,Hip extension assist in front leg
+1535,EX0056,MU0012,Secondary,4,Specific,Isotonic,As SM
+1536,EX0056,MU0013,Secondary,4,Specific,Isotonic,As SM
+1537,EX0056,MU0024,Stabilizer,5,Specific,Isometric,Holds torso against dumbbells and lean
+1538,EX0056,MU0025,Stabilizer,5,Specific,Isometric,Pelvis against lateral tilt on one leg
+1539,EX0056,MU0018,Stabilizer,4,Specific,Isometric,Bracing
+1540,EX0056,MU0020,Stabilizer,5,Specific,Isometric,"Anti-rotation, unilateral"
+1541,EX0056,MU0021,Stabilizer,5,Specific,Isometric,"Anti-rotation, unilateral"
+1542,EX0056,MU0022,Stabilizer,4,Specific,Isometric,Bracing
+1543,EX0056,MU0052,Stabilizer,5,Specific,Isometric,Grip on dumbbells at sides
+1544,EX0056,MU0026,Stabilizer,3,Specific,Isometric,Supports dumbbell load
+1545,EX0056,MU0006,Secondary,5,Specific,Isometric,Holds front shin over foot on one leg
+1546,EX0056,MU0005,Secondary,4,Specific,Isometric,Ankle stability and minor knee flexion
+1547,EX0056,MU0003,Stabilizer,3,Specific,Isometric,Single-foot balance
+1548,EX0056,MU0002,Stabilizer,3,Specific,Isometric,Single-foot balance
+1549,EX0069,MU0007,Primary,6,Specific,Isotonic,Knee extensor in front leg; rear leg stays short so mostly front leg
+1550,EX0069,MU0008,Primary,8,Specific,Isotonic,"Front leg prime mover, near vertical shin with forward lean shifts work to glutes"
+1551,EX0069,MU0009,Primary,8,Specific,Isotonic,"Front leg prime mover, near vertical shin with forward lean shifts work to glutes"
+1552,EX0069,MU0010,Primary,8,Specific,Isotonic,"Front leg prime mover, near vertical shin with forward lean shifts work to glutes"
+1553,EX0069,MU0014,Primary,8,Specific,Isotonic,Front-leg hip extension from deep stretched position
+1554,EX0069,MU0015,Secondary,6,Specific,Isotonic,Single-leg pelvis control plus hip extension
+1555,EX0069,MU0016,Secondary,5,Specific,Isotonic,Single-leg pelvis control
+1556,EX0069,MU0017,Secondary,6,Specific,Isotonic,Adductor magnus assists hip extension; frontal plane control
+1557,EX0069,MU0011,Secondary,5,Specific,Isotonic,Hip extension assist in front leg
+1558,EX0069,MU0012,Secondary,5,Specific,Isotonic,As SM
+1559,EX0069,MU0013,Secondary,5,Specific,Isotonic,As SM
+1560,EX0069,MU0024,Stabilizer,6,Specific,Isometric,Holds torso against dumbbells and lean
+1561,EX0069,MU0025,Stabilizer,5,Specific,Isometric,Pelvis against lateral tilt on one leg
+1562,EX0069,MU0018,Stabilizer,4,Specific,Isometric,Bracing
+1563,EX0069,MU0020,Stabilizer,5,Specific,Isometric,"Anti-rotation, unilateral"
+1564,EX0069,MU0021,Stabilizer,5,Specific,Isometric,"Anti-rotation, unilateral"
+1565,EX0069,MU0022,Stabilizer,4,Specific,Isometric,Bracing
+1566,EX0069,MU0052,Stabilizer,5,Specific,Isometric,Grip on dumbbells at sides
+1567,EX0069,MU0026,Stabilizer,3,Specific,Isometric,Supports dumbbell load
+1568,EX0069,MU0006,Secondary,5,Specific,Isometric,Holds front shin over foot on one leg
+1569,EX0069,MU0005,Secondary,4,Specific,Isometric,Ankle stability and minor knee flexion
+1570,EX0069,MU0003,Stabilizer,3,Specific,Isometric,Single-foot balance
+1571,EX0069,MU0002,Stabilizer,3,Specific,Isometric,Single-foot balance
+1572,EX0027,MU0007,Primary,7,Specific,Isotonic,"Knee extensor; long stride, lean"
+1573,EX0027,MU0008,Primary,8,Specific,Isotonic,Prime mover; long stride and forward lean share the work with glutes
+1574,EX0027,MU0009,Primary,8,Specific,Isotonic,Prime mover; long stride and forward lean share the work with glutes
+1575,EX0027,MU0010,Primary,8,Specific,Isotonic,Prime mover; long stride and forward lean share the work with glutes
+1576,EX0027,MU0014,Primary,8,Specific,Isotonic,Long stride plus 30 degree lean drives hip extension
+1577,EX0027,MU0015,Secondary,5,Specific,Isotonic,Pelvis control in staggered stance
+1578,EX0027,MU0016,Secondary,4,Specific,Isotonic,Pelvis control
+1579,EX0027,MU0017,Secondary,6,Specific,Isotonic,Adductor magnus assists hip extension
+1580,EX0027,MU0011,Secondary,5,Specific,Isotonic,"Hip extension assist, lean and long stride"
+1581,EX0027,MU0012,Secondary,5,Specific,Isotonic,As SM
+1582,EX0027,MU0013,Secondary,5,Specific,Isotonic,As SM
+1583,EX0027,MU0024,Stabilizer,6,Specific,Isometric,Holds leaned torso with dumbbells
+1584,EX0027,MU0025,Stabilizer,4,Specific,Isometric,Pelvis support
+1585,EX0027,MU0018,Stabilizer,4,Specific,Isometric,Bracing
+1586,EX0027,MU0020,Stabilizer,4,Specific,Isometric,Anti-rotation
+1587,EX0027,MU0021,Stabilizer,4,Specific,Isometric,Anti-rotation
+1588,EX0027,MU0022,Stabilizer,4,Specific,Isometric,Bracing
+1589,EX0027,MU0052,Stabilizer,5,Specific,Isometric,Grip on dumbbells at sides
+1590,EX0027,MU0026,Stabilizer,3,Specific,Isometric,Supports dumbbell load
+1591,EX0027,MU0006,Secondary,4,Specific,Isometric,Ankle stability in front leg
+1592,EX0027,MU0005,Secondary,4,Specific,Isometric,Ankle and minor knee flexion
+1593,EX0027,MU0002,Stabilizer,4,Specific,Isotonic,Controls forward step landing and shin angle
+1594,EX0027,MU0003,Stabilizer,3,Specific,Isometric,Foot balance
+1595,EX0065,MU0018,Primary,8,Specific,Isotonic,Posterior pelvic tilt and spinal flexion lifts hips; limits the set; short range keeps it under 9
+1596,EX0065,MU0021,Secondary,6,Specific,Isotonic,Lower obliques assist pelvic curl and control the pelvis
+1597,EX0065,MU0020,Secondary,4,Specific,Isotonic,Upper obliques assist trunk flexion lightly
+1598,EX0065,MU0022,Stabilizer,5,Specific,Isometric,Compresses the abdomen to hold the curl
+1599,EX0065,MU0055,Secondary,5,Specific,Isotonic,Psoas holds knees flexed over hips and starts the lift
+1600,EX0065,MU0054,Secondary,4,Specific,Isotonic,Iliacus assists holding hip flexion
+1601,EX0065,MU0007,Secondary,4,Specific,Isotonic,Rectus femoris flexes hip; knee stays bent so it is shortened at the knee
+1602,EX0066,MU0018,Primary,9,Specific,Isotonic,Wider range through the mat raises abs work versus flat floor; abs end the set
+1603,EX0066,MU0021,Secondary,6,Specific,Isotonic,Lower obliques assist pelvic curl through longer range
+1604,EX0066,MU0020,Secondary,4,Specific,Isotonic,Upper obliques assist trunk flexion lightly
+1605,EX0066,MU0022,Stabilizer,5,Specific,Isometric,Compresses the abdomen through the curl
+1606,EX0066,MU0055,Secondary,5,Specific,Isotonic,Psoas holds knees over hips
+1607,EX0066,MU0054,Secondary,4,Specific,Isotonic,Iliacus assists hip flexion hold
+1608,EX0066,MU0007,Secondary,4,Specific,Isotonic,Rectus femoris flexes hip with knee bent
+1609,EX0050,MU0018,Primary,9,Specific,Isometric,Resists spinal extension with a long straight lever; limits the set
+1610,EX0050,MU0021,Primary,8,Specific,Isometric,Lower obliques resist pelvic tilt and rotation under the long lever
+1611,EX0050,MU0020,Secondary,7,Specific,Isometric,Upper obliques brace the ribcage against extension
+1612,EX0050,MU0022,Stabilizer,7,Specific,Isometric,Bracing for a rigid trunk
+1613,EX0050,MU0055,Primary,7,Specific,Isotonic,Psoas moves the straight body lever through hip flexion
+1614,EX0050,MU0054,Secondary,6,Specific,Isotonic,Iliacus assists hip flexion
+1615,EX0050,MU0007,Secondary,6,Specific,Isotonic,Rectus femoris flexes hip with straight knee
+1616,EX0050,MU0014,Stabilizer,5,Specific,Isometric,Glutes hold hips straight against flexion
+1617,EX0050,MU0017,Stabilizer,4,Specific,Isometric,Adductors squeeze legs together and assist hip flexion
+1618,EX0050,MU0025,Stabilizer,5,Specific,Isometric,Quadratus lumborum holds pelvis and spine position
+1619,EX0050,MU0024,Stabilizer,4,Specific,Isometric,Erector spinae hold neutral spine against the long lever
+1620,EX0050,MU0029,Stabilizer,6,Specific,Isometric,Lats pull against the bench grip anchoring the upper body
+1621,EX0050,MU0043,Stabilizer,4,Specific,Isometric,Serratus stabilizes shoulder blades with arms overhead
+1622,EX0050,MU0028,Stabilizer,4,Specific,Isometric,Lower trapezius controls scapulae in overhead grip
+1623,EX0050,MU0052,Stabilizer,5,Specific,Isometric,Grip on bench edges
+1624,EX0050,MU0053,Stabilizer,3,Specific,Isometric,Wrist extension in grip
+1625,EX0042,MU0055,Primary,8,Specific,Isotonic,Psoas lifts the straight leg; limiting hip flexor
+1626,EX0042,MU0007,Primary,8,Specific,Isotonic,Rectus femoris flexes hip with knee held straight
+1627,EX0042,MU0054,Primary,7,Specific,Isotonic,Iliacus assists hip flexion
+1628,EX0042,MU0008,Stabilizer,4,Specific,Isometric,Quads flexed hold knee straight
+1629,EX0042,MU0009,Stabilizer,4,Specific,Isometric,Quads flexed hold knee straight
+1630,EX0042,MU0010,Stabilizer,4,Specific,Isometric,Quads flexed hold knee straight
+1631,EX0042,MU0018,Stabilizer,5,Specific,Isometric,Abs hold trunk angle against leg lift
+1632,EX0042,MU0021,Stabilizer,4,Specific,Isometric,Lower obliques resist pelvic rotation in single leg lift
+1633,EX0042,MU0022,Stabilizer,4,Specific,Isometric,Bracing
+1634,EX0042,MU0025,Stabilizer,3,Specific,Isometric,Resists pelvic hike on the lifted side
+1635,EX0042,MU0017,Stabilizer,3,Specific,Isometric,Adductors keep the leg in line
+1636,EX0042,MU0052,Stabilizer,3,Specific,Isometric,Light grip pressure on floor with hands
+1637,EX0043,MU0055,Primary,9,Specific,Isotonic,Psoas lifts both straight legs; fatigue ends the set
+1638,EX0043,MU0054,Primary,8,Specific,Isotonic,Iliacus major hip flexor under double leg load
+1639,EX0043,MU0007,Primary,8,Specific,Isotonic,Rectus femoris flexes hip with knees straight
+1640,EX0043,MU0008,Stabilizer,4,Specific,Isometric,Quads flexed hold knees straight
+1641,EX0043,MU0009,Stabilizer,4,Specific,Isometric,Quads flexed hold knees straight
+1642,EX0043,MU0010,Stabilizer,4,Specific,Isometric,Quads flexed hold knees straight
+1643,EX0043,MU0018,Stabilizer,6,Specific,Isometric,Abs hold trunk against doubled lever and stop pelvis tilting
+1644,EX0043,MU0021,Stabilizer,5,Specific,Isometric,Lower obliques stabilize pelvis
+1645,EX0043,MU0020,Stabilizer,3,Specific,Isometric,Upper obliques assist bracing
+1646,EX0043,MU0022,Stabilizer,5,Specific,Isometric,Bracing under double leg load
+1647,EX0043,MU0025,Stabilizer,4,Specific,Isometric,Holds pelvis position
+1648,EX0043,MU0017,Stabilizer,4,Specific,Isometric,Adductors hold legs together
+1649,EX0043,MU0052,Stabilizer,3,Specific,Isometric,Light grip pressure on floor with hands
+1650,EX0028,MU0006,Primary,9,Specific,Isotonic,Knee at 90 degrees slackens the gastrocnemius so the soleus is the prime mover and ends the set
+1651,EX0028,MU0005,Secondary,4,Specific,Isotonic,Gastrocnemius shortened over the bent knee so it assists only modestly
+1652,EX0028,MU0001,Secondary,3,Specific,Isotonic,Assists plantarflexion and inversion control through full range
+1653,EX0028,MU0003,Stabilizer,3,Specific,Isometric,Keeps the forefoot level on the platform; machine removes balance demand
+1654,EX0028,MU0004,Stabilizer,3,Specific,Isometric,Keeps the forefoot level on the platform; machine removes balance demand
+1655,EX0039,MU0006,Primary,9,Specific,Isotonic,Bent knee makes soleus the prime mover; one foot carries the whole load
+1656,EX0039,MU0005,Secondary,4,Specific,Isotonic,Gastrocnemius slack at 90 degrees knee so assists modestly
+1657,EX0039,MU0001,Secondary,3,Specific,Isotonic,Assists plantarflexion and inversion control
+1658,EX0039,MU0003,Stabilizer,4,Specific,Isometric,Single foot on platform needs a little more lateral ankle control than bilateral
+1659,EX0039,MU0004,Stabilizer,4,Specific,Isometric,Single foot on platform needs a little more lateral ankle control than bilateral
+1660,EX0033,MU0005,Primary,9,Specific,Isotonic,Straight knee puts gastrocnemius at its best length; prime mover and set limiter
+1661,EX0033,MU0006,Primary,7,Specific,Isotonic,Soleus works hard on every rep but gastrocnemius limits with a straight knee
+1662,EX0033,MU0001,Secondary,4,Specific,Isotonic,Assists plantarflexion and controls inversion on a narrow crossbar
+1663,EX0033,MU0003,Stabilizer,4,Specific,Isometric,Controls eversion and balance on a narrow bar single-leg
+1664,EX0033,MU0004,Stabilizer,4,Specific,Isometric,Controls eversion and balance on a narrow bar single-leg
+1665,EX0033,MU0015,Stabilizer,3,Specific,Isometric,Holds pelvis level on one leg; hand on upright helps
+1666,EX0033,MU0052,Stabilizer,3,Specific,Isometric,Light grip on the dumbbell; not limiting
+1667,EX0033,MU0024,Stabilizer,3,Specific,Isometric,Light spine support while standing with a side-held load
