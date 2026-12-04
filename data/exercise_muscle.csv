@@ -1690,3 +1690,243 @@ EM_ID,Exercise_ID,Muscle_ID,Muscle_Role,Intensity_Value,Intensity_Source,Contrac
 1689,EX0037,MU0052,Stabilizer,4,Specific,Isometric,Grip on 30-50 lb dumbbell held for the set; moderate but does not limit
 1690,EX0037,MU0003,Stabilizer,3,Specific,Isometric,Light ankle control while the heel stays down
 1691,EX0037,MU0004,Stabilizer,3,Specific,Isometric,Light ankle control while the heel stays down
+1692,EX0029,MU0036,Primary,9,Specific,Isotonic,Front delt drives the overhead press and is the main limiter
+1693,EX0029,MU0045,Primary,7,Specific,Isotonic,Elbow extension to lockout
+1694,EX0029,MU0047,Primary,7,Specific,Isotonic,Elbow extension through full range
+1695,EX0029,MU0046,Primary,6,Specific,Isotonic,Elbow extension; long head shortened at the shoulder by the overhead arm so a little lower
+1696,EX0029,MU0037,Secondary,5,Specific,Isotonic,Assists abduction/flexion; elbows near 45 deg keep it moderate
+1697,EX0029,MU0039,Secondary,5,Specific,Isotonic,Clavicular pec assists shoulder flexion in the high-angle press; below delts
+1698,EX0029,MU0026,Secondary,6,Specific,Isotonic,Upper trap elevates and upwardly rotates scapula to lockout
+1699,EX0029,MU0043,Secondary,6,Specific,Isotonic,Protracts and upwardly rotates scapula overhead
+1700,EX0029,MU0028,Stabilizer,4,Specific,Isometric,Controls scapula under overhead load
+1701,EX0029,MU0027,Stabilizer,3,Specific,Isometric,Light scapular control
+1702,EX0029,MU0030,Stabilizer,3,Specific,Isometric,Light scapular control against load
+1703,EX0029,MU0032,Stabilizer,5,Specific,Isometric,Centers humeral head in loaded overhead press
+1704,EX0029,MU0035,Stabilizer,4,Specific,Isometric,Cuff centering under overhead load
+1705,EX0029,MU0034,Stabilizer,3,Specific,Isometric,Light cuff centering
+1706,EX0029,MU0033,Stabilizer,3,Specific,Isometric,Light cuff centering
+1707,EX0029,MU0018,Stabilizer,4,Specific,Isometric,Resists lumbar extension under overhead load
+1708,EX0029,MU0020,Stabilizer,3,Specific,Isometric,Anti-rotation and bracing
+1709,EX0029,MU0021,Stabilizer,3,Specific,Isometric,Bracing
+1710,EX0029,MU0022,Stabilizer,4,Specific,Isometric,Bracing
+1711,EX0029,MU0024,Stabilizer,5,Specific,Isometric,Holds upright spine under load
+1712,EX0029,MU0025,Stabilizer,3,Specific,Isometric,Lateral spine control
+1713,EX0029,MU0052,Stabilizer,5,Specific,Isometric,Grip on barbell
+1714,EX0029,MU0053,Stabilizer,3,Specific,Isometric,Wrist neutral under bar
+1715,EX0029,MU0048,Stabilizer,3,Specific,Isometric,Assists shoulder flexion lightly; elbow extended
+1716,EX0029,MU0014,Stabilizer,4,Specific,Isometric,"Squeezed glutes lock the pelvis, no leg drive"
+1717,EX0029,MU0008,Stabilizer,3,Specific,Isometric,Squeezed quads hold knees locked
+1718,EX0029,MU0007,Stabilizer,3,Specific,Isometric,Squeezed quads hold knees locked
+1719,EX0030,MU0036,Primary,8,Specific,Isotonic,Front delt drives the overhead press and is the main limiter
+1720,EX0030,MU0045,Primary,6,Specific,Isotonic,Elbow extension to lockout
+1721,EX0030,MU0047,Primary,6,Specific,Isotonic,Elbow extension through full range
+1722,EX0030,MU0046,Primary,5,Specific,Isotonic,Elbow extension; long head shortened at the shoulder by the overhead arm so a little lower
+1723,EX0030,MU0037,Secondary,5,Specific,Isotonic,Assists abduction/flexion; elbows near 45 deg keep it moderate
+1724,EX0030,MU0039,Secondary,5,Specific,Isotonic,Clavicular pec assists shoulder flexion in the high-angle press; below delts
+1725,EX0030,MU0026,Secondary,6,Specific,Isotonic,Upper trap elevates and upwardly rotates scapula to lockout
+1726,EX0030,MU0043,Secondary,6,Specific,Isotonic,Protracts and upwardly rotates scapula overhead
+1727,EX0030,MU0028,Stabilizer,4,Specific,Isometric,Controls scapula under overhead load
+1728,EX0030,MU0027,Stabilizer,3,Specific,Isometric,Light scapular control
+1729,EX0030,MU0030,Stabilizer,3,Specific,Isometric,Light scapular control against load
+1730,EX0030,MU0032,Stabilizer,5,Specific,Isometric,Centers humeral head in loaded overhead press
+1731,EX0030,MU0035,Stabilizer,4,Specific,Isometric,Cuff centering under overhead load
+1732,EX0030,MU0034,Stabilizer,3,Specific,Isometric,Light cuff centering
+1733,EX0030,MU0033,Stabilizer,3,Specific,Isometric,Light cuff centering
+1734,EX0030,MU0018,Stabilizer,4,Specific,Isometric,Resists lumbar extension under overhead load
+1735,EX0030,MU0020,Stabilizer,3,Specific,Isometric,Anti-rotation and bracing
+1736,EX0030,MU0021,Stabilizer,3,Specific,Isometric,Bracing
+1737,EX0030,MU0022,Stabilizer,4,Specific,Isometric,Bracing
+1738,EX0030,MU0024,Stabilizer,5,Specific,Isometric,Holds upright spine under load
+1739,EX0030,MU0025,Stabilizer,3,Specific,Isometric,Lateral spine control
+1740,EX0030,MU0008,Primary,7,Specific,Isotonic,Leg drive from quarter squat supplies the initial bar velocity
+1741,EX0030,MU0009,Primary,7,Specific,Isotonic,Leg drive
+1742,EX0030,MU0010,Primary,7,Specific,Isotonic,Leg drive
+1743,EX0030,MU0007,Secondary,5,Specific,Isotonic,Knee extension; hip extending lowers its share
+1744,EX0030,MU0014,Secondary,6,Specific,Isotonic,Hip extension in drive
+1745,EX0030,MU0015,Stabilizer,3,Specific,Isometric,Pelvis control in dip and drive
+1746,EX0030,MU0013,Stabilizer,3,Specific,Isometric,Hip extension assist and knee control in the dip
+1747,EX0030,MU0005,Secondary,4,Specific,Isotonic,Plantar flexion in the drive
+1748,EX0030,MU0006,Secondary,4,Specific,Isotonic,Plantar flexion in the drive
+1749,EX0030,MU0052,Stabilizer,5,Specific,Isometric,Grip on barbell
+1750,EX0030,MU0053,Stabilizer,3,Specific,Isometric,Wrist neutral under bar
+1751,EX0030,MU0048,Stabilizer,3,Specific,Isometric,Lightly assists shoulder flexion
+1752,EX0045,MU0036,Primary,9,Specific,Isotonic,Front delt drives the overhead press and is the main limiter
+1753,EX0045,MU0045,Primary,7,Specific,Isotonic,Elbow extension to lockout
+1754,EX0045,MU0047,Primary,7,Specific,Isotonic,Elbow extension through full range
+1755,EX0045,MU0046,Primary,6,Specific,Isotonic,Elbow extension; long head shortened at the shoulder by the overhead arm so a little lower
+1756,EX0045,MU0037,Secondary,6,Specific,Isotonic,Assists abduction/flexion; elbows near 45 deg keep it moderate
+1757,EX0045,MU0039,Secondary,5,Specific,Isotonic,Clavicular pec assists shoulder flexion in the high-angle press; below delts
+1758,EX0045,MU0026,Secondary,6,Specific,Isotonic,Upper trap elevates and upwardly rotates scapula to lockout
+1759,EX0045,MU0043,Secondary,6,Specific,Isotonic,Protracts and upwardly rotates scapula overhead
+1760,EX0045,MU0028,Stabilizer,4,Specific,Isometric,Controls scapula under overhead load
+1761,EX0045,MU0027,Stabilizer,3,Specific,Isometric,Light scapular control
+1762,EX0045,MU0030,Stabilizer,3,Specific,Isometric,Light scapular control against load
+1763,EX0045,MU0032,Stabilizer,5,Specific,Isometric,Centers humeral head in loaded overhead press
+1764,EX0045,MU0035,Stabilizer,4,Specific,Isometric,Cuff centering under overhead load
+1765,EX0045,MU0034,Stabilizer,3,Specific,Isometric,Light cuff centering
+1766,EX0045,MU0033,Stabilizer,3,Specific,Isometric,Light cuff centering
+1767,EX0045,MU0018,Stabilizer,4,Specific,Isometric,Resists lumbar extension under overhead load
+1768,EX0045,MU0020,Stabilizer,4,Specific,Isometric,Anti-rotation and bracing
+1769,EX0045,MU0021,Stabilizer,3,Specific,Isometric,Bracing
+1770,EX0045,MU0022,Stabilizer,4,Specific,Isometric,Bracing
+1771,EX0045,MU0024,Stabilizer,5,Specific,Isometric,Holds upright spine under load
+1772,EX0045,MU0025,Stabilizer,3,Specific,Isometric,Lateral spine control
+1773,EX0045,MU0052,Stabilizer,4,Specific,Isometric,Grip on dumbbells
+1774,EX0045,MU0053,Stabilizer,3,Specific,Isometric,Wrist neutral
+1775,EX0045,MU0048,Stabilizer,3,Specific,Isometric,Lightly assists shoulder flexion
+1776,EX0045,MU0014,Stabilizer,3,Specific,Isometric,Standing posture
+1777,EX0046,MU0036,Primary,9,Specific,Isotonic,Front delt drives the overhead press and is the main limiter
+1778,EX0046,MU0045,Primary,7,Specific,Isotonic,Elbow extension to lockout
+1779,EX0046,MU0047,Primary,7,Specific,Isotonic,Elbow extension through full range
+1780,EX0046,MU0046,Primary,6,Specific,Isotonic,Elbow extension; long head shortened at the shoulder by the overhead arm so a little lower
+1781,EX0046,MU0037,Secondary,6,Specific,Isotonic,Assists abduction/flexion; elbows near 45 deg keep it moderate
+1782,EX0046,MU0039,Secondary,5,Specific,Isotonic,Clavicular pec assists shoulder flexion in the high-angle press; below delts
+1783,EX0046,MU0026,Secondary,6,Specific,Isotonic,Upper trap elevates and upwardly rotates scapula to lockout
+1784,EX0046,MU0043,Secondary,6,Specific,Isotonic,Protracts and upwardly rotates scapula overhead
+1785,EX0046,MU0028,Stabilizer,4,Specific,Isometric,Controls scapula under overhead load
+1786,EX0046,MU0027,Stabilizer,3,Specific,Isometric,Light scapular control
+1787,EX0046,MU0030,Stabilizer,3,Specific,Isometric,Light scapular control against load
+1788,EX0046,MU0032,Stabilizer,5,Specific,Isometric,Centers humeral head in loaded overhead press
+1789,EX0046,MU0035,Stabilizer,4,Specific,Isometric,Cuff centering under overhead load
+1790,EX0046,MU0034,Stabilizer,3,Specific,Isometric,Light cuff centering
+1791,EX0046,MU0033,Stabilizer,3,Specific,Isometric,Light cuff centering
+1792,EX0046,MU0018,Stabilizer,3,Specific,Isometric,Light trunk bracing; back pad supports
+1793,EX0046,MU0022,Stabilizer,3,Specific,Isometric,Light bracing
+1794,EX0046,MU0024,Stabilizer,3,Specific,Isometric,Holds upright against pad
+1795,EX0046,MU0052,Stabilizer,4,Specific,Isometric,Grip on dumbbells
+1796,EX0046,MU0053,Stabilizer,3,Specific,Isometric,Wrist neutral
+1797,EX0046,MU0048,Stabilizer,3,Specific,Isometric,Lightly assists shoulder flexion
+1798,EX0038,MU0029,Primary,9,Specific,Isotonic,Lats drive shoulder adduction/extension from dead hang to chin over bar and limit the set
+1799,EX0038,MU0048,Secondary,7,Specific,Isotonic,Biceps long head flexes the elbow; supinated assist is less than a chin-up but strong
+1800,EX0038,MU0049,Secondary,7,Specific,Isotonic,Short head assists elbow flexion through full range
+1801,EX0038,MU0050,Secondary,7,Specific,Isotonic,Brachialis flexes the elbow regardless of overhand grip
+1802,EX0038,MU0056,Secondary,7,Specific,Isotonic,Overhand (pronated) grip raises brachioradialis versus a chin-up
+1803,EX0038,MU0052,Stabilizer,7,Specific,Isometric,Full bodyweight hang plus pull; grip can limit especially when weighted
+1804,EX0038,MU0028,Secondary,6,Specific,Isotonic,Low trap depresses and upwardly rotates scapula through the pull
+1805,EX0038,MU0030,Secondary,6,Specific,Isotonic,Rhomboids retract the scapula at the top
+1806,EX0038,MU0027,Secondary,5,Specific,Isotonic,Mid trap assists retraction
+1807,EX0038,MU0038,Secondary,5,Specific,Isotonic,Rear delt assists shoulder extension and horizontal pull; matches ladder 5
+1808,EX0038,MU0046,Secondary,4,Specific,Isotonic,Triceps long head assists shoulder extension
+1809,EX0038,MU0041,Secondary,4,Specific,Isotonic,Lower pec assists adduction/extension from the hang
+1810,EX0038,MU0043,Stabilizer,4,Specific,Isotonic,Serratus controls scapular upward rotation
+1811,EX0038,MU0018,Stabilizer,4,Specific,Isometric,Light hollow hold; body straight with no swing
+1812,EX0038,MU0053,Stabilizer,4,Specific,Isometric,Wrist stability on bar
+1813,EX0038,MU0035,Stabilizer,3,Specific,Isometric,Cuff centres the humerus under bodyweight
+1814,EX0038,MU0033,Stabilizer,3,Specific,Isometric,Subscapularis centres the humerus
+1815,EX0038,MU0022,Stabilizer,3,Specific,Isometric,Trunk bracing; no kipping
+1816,EX0038,MU0024,Stabilizer,3,Specific,Isometric,Holds straight body line
+1817,EX0038,MU0026,Stabilizer,3,Specific,Isometric,High trap assists upward rotation
+1818,EX0041,MU0028,Primary,8,Specific,Isotonic,Prime mover: depresses the scapula from loose hang; near-limiting
+1819,EX0041,MU0029,Secondary,6,Specific,Isotonic,Lats assist scapular depression and chest lift via humerus
+1820,EX0041,MU0052,Stabilizer,6,Specific,Isometric,Hanging grip of bodyweight is the other limiter
+1821,EX0041,MU0027,Secondary,5,Specific,Isotonic,Mid trap assists scapular retraction/depression
+1822,EX0041,MU0030,Secondary,5,Specific,Isotonic,Rhomboids assist downward scapular movement and retraction
+1823,EX0041,MU0043,Stabilizer,5,Specific,Isotonic,Serratus controls scapula on arms overhead and loose hang
+1824,EX0041,MU0042,Secondary,4,Specific,Isotonic,Pec minor depresses scapula
+1825,EX0041,MU0053,Stabilizer,3,Specific,Isometric,Wrist stability
+1826,EX0041,MU0038,Stabilizer,3,Specific,Isometric,Rear delt holds arm position overhead
+1827,EX0041,MU0035,Stabilizer,3,Specific,Isometric,Cuff centres loaded shoulder
+1828,EX0041,MU0018,Stabilizer,3,Specific,Isometric,Light hollow hold
+1829,EX0067,MU0029,Primary,9,Specific,Isotonic,Lats are prime mover and limit the pulldown
+1830,EX0067,MU0050,Secondary,7,Specific,Isotonic,Brachialis strong with neutral grip
+1831,EX0067,MU0056,Secondary,6,Specific,Isotonic,Neutral grip is brachioradialis-friendly
+1832,EX0067,MU0048,Secondary,6,Specific,Isotonic,Biceps assist elbow flexion; less than pull up due to neutral grip and seated
+1833,EX0067,MU0049,Secondary,6,Specific,Isotonic,Short head assists elbow flexion
+1834,EX0067,MU0028,Secondary,5,Specific,Isotonic,Low trap depresses scapula
+1835,EX0067,MU0030,Secondary,5,Specific,Isotonic,Rhomboids retract scapula at the bottom
+1836,EX0067,MU0027,Secondary,4,Specific,Isotonic,Mid trap assists retraction
+1837,EX0067,MU0038,Secondary,4,Specific,Isotonic,Rear delt assists shoulder extension
+1838,EX0067,MU0052,Stabilizer,4,Specific,Isometric,Handle grip; load supported by cable not bodyweight hang
+1839,EX0067,MU0046,Secondary,3,Specific,Isotonic,Long head assists shoulder extension
+1840,EX0067,MU0041,Secondary,3,Specific,Isotonic,Lower pec assists adduction
+1841,EX0067,MU0035,Stabilizer,3,Specific,Isometric,Cuff centres shoulder
+1842,EX0067,MU0043,Stabilizer,3,Specific,Isotonic,Serratus controls scapula
+1843,EX0067,MU0024,Stabilizer,3,Specific,Isometric,Upright seated posture; thighs fixed
+1844,EX0032,MU0038,Primary,9,Specific,Isotonic,Rear delt is the prime mover in horizontal abduction and ends the set
+1845,EX0032,MU0027,Secondary,7,Specific,Isotonic,Mid trap retracts scapula as arms go back
+1846,EX0032,MU0030,Secondary,7,Specific,Isotonic,Rhomboids retract scapula at end range
+1847,EX0032,MU0035,Secondary,6,Specific,Isotonic,Infraspinatus assists horizontal abduction and external rotation
+1848,EX0032,MU0034,Secondary,6,Specific,Isotonic,Teres minor assists horizontal abduction and external rotation
+1849,EX0032,MU0037,Secondary,4,Specific,Isotonic,Lateral delt assists abduction component
+1850,EX0032,MU0028,Stabilizer,4,Specific,Isotonic,Low trap assists scapular control
+1851,EX0032,MU0026,Stabilizer,3,Specific,Isometric,High trap kept quiet; light stabiliser
+1852,EX0032,MU0032,Stabilizer,3,Specific,Isometric,Supraspinatus assists abduction and centring
+1853,EX0032,MU0052,Stabilizer,3,Specific,Isometric,Light grip on handles
+1854,EX0061,MU0038,Primary,8,Specific,Isotonic,Rear delt moves arms into horizontal abduction; rope path and elbow height keep it high
+1855,EX0061,MU0035,Primary,7,Specific,Isotonic,External rotation to W position
+1856,EX0061,MU0034,Primary,7,Specific,Isotonic,External rotation to W position
+1857,EX0061,MU0027,Secondary,7,Specific,Isotonic,Mid trap retracts scapula
+1858,EX0061,MU0030,Secondary,7,Specific,Isotonic,Rhomboids retract scapula
+1859,EX0061,MU0028,Secondary,5,Specific,Isotonic,Low trap controls scapula as elbows drop below shoulder height
+1860,EX0061,MU0037,Secondary,4,Specific,Isotonic,Lateral delt assists horizontal abduction
+1861,EX0061,MU0048,Secondary,4,Specific,Isotonic,Biceps assist elbow flexion as rope is pulled to face
+1862,EX0061,MU0050,Secondary,4,Specific,Isotonic,Brachialis assists elbow flexion
+1863,EX0061,MU0056,Secondary,4,Specific,Isotonic,Brachioradialis assists elbow flexion
+1864,EX0061,MU0052,Stabilizer,4,Specific,Isometric,Rope grip
+1865,EX0061,MU0032,Stabilizer,3,Specific,Isometric,Supraspinatus centres the shoulder
+1866,EX0061,MU0026,Stabilizer,3,Specific,Isometric,High trap kept light
+1867,EX0061,MU0024,Stabilizer,3,Specific,Isometric,Assumed standing; spine holds against cable pull
+1868,EX0062,MU0038,Primary,8,Specific,Isotonic,Rear delt moves arm into horizontal abduction
+1869,EX0062,MU0035,Primary,7,Specific,Isotonic,External rotation as hand ends far back
+1870,EX0062,MU0034,Primary,7,Specific,Isotonic,External rotation as hand ends far back
+1871,EX0062,MU0027,Secondary,7,Specific,Isotonic,Mid trap retracts scapula
+1872,EX0062,MU0030,Secondary,7,Specific,Isotonic,Rhomboids retract scapula
+1873,EX0062,MU0028,Secondary,5,Specific,Isotonic,Low trap controls scapula
+1874,EX0062,MU0037,Secondary,4,Specific,Isotonic,Lateral delt assists
+1875,EX0062,MU0048,Secondary,4,Specific,Isotonic,Biceps assist elbow flexion
+1876,EX0062,MU0050,Secondary,4,Specific,Isotonic,Brachialis assists elbow flexion
+1877,EX0062,MU0056,Secondary,4,Specific,Isotonic,Brachioradialis assists elbow flexion
+1878,EX0062,MU0052,Stabilizer,4,Specific,Isometric,Rope grip
+1879,EX0062,MU0020,Stabilizer,3,Specific,Isometric,Unilateral pull; resists trunk rotation
+1880,EX0062,MU0032,Stabilizer,3,Specific,Isometric,Supraspinatus centres the shoulder
+1881,EX0062,MU0026,Stabilizer,3,Specific,Isometric,High trap kept light
+1882,EX0062,MU0024,Stabilizer,3,Specific,Isometric,Assumed standing; spine holds against cable pull
+1883,EX0047,MU0027,Primary,9,Specific,Isotonic,Mid trap retracts scapula; arms angled gives strong mid trap line
+1884,EX0047,MU0030,Primary,8,Specific,Isotonic,Rhomboids retract and downwardly rotate scapula
+1885,EX0047,MU0028,Primary,6,Specific,Isotonic,Low trap adds the down component
+1886,EX0047,MU0026,Secondary,4,Specific,Isotonic,High trap partly retracts; cue is no shrug so low
+1887,EX0047,MU0052,Stabilizer,4,Specific,Isometric,Grip on T-bar handle
+1888,EX0047,MU0038,Stabilizer,3,Specific,Isometric,Rear delt holds arms against scapular movement
+1889,EX0047,MU0029,Stabilizer,3,Specific,Isometric,Lats assist scapular depression lightly
+1890,EX0047,MU0035,Stabilizer,3,Specific,Isometric,Cuff centres shoulder
+1891,EX0048,MU0008,Primary,9,Specific,Isotonic,Prime mover; quads alone end the set; peak squeeze at lockout
+1892,EX0048,MU0009,Primary,9,Specific,Isotonic,Prime mover; works hardest in last degrees of extension where the pause is held
+1893,EX0048,MU0010,Primary,9,Specific,Isotonic,Prime mover across full range; no other muscle helps
+1894,EX0048,MU0007,Primary,8,Specific,Isotonic,Knee extensor; hip flexed seated so it is lengthened and works well; slightly below vasti
+1895,EX0048,MU0018,Stabilizer,3,Specific,Isometric,Light bracing while leaning back slightly
+1896,EX0048,MU0052,Stabilizer,3,Specific,Isometric,Light grip on machine handles
+1897,EX0049,MU0008,Primary,9,Specific,Isotonic,Prime mover; one leg takes the whole load and ends the set
+1898,EX0049,MU0009,Primary,9,Specific,Isotonic,Prime mover; peak at top squeeze
+1899,EX0049,MU0010,Primary,9,Specific,Isotonic,Prime mover across full range
+1900,EX0049,MU0007,Primary,8,Specific,Isotonic,Knee extensor; lengthened at hip when seated
+1901,EX0049,MU0021,Stabilizer,3,Specific,Isometric,Resists trunk rotation from one-sided load
+1902,EX0049,MU0020,Stabilizer,3,Specific,Isometric,Resists trunk rotation from one-sided load
+1903,EX0049,MU0025,Stabilizer,3,Specific,Isometric,Keeps pelvis level on the seat with one leg loaded
+1904,EX0049,MU0017,Stabilizer,3,Specific,Isometric,Holds the hanging leg and pelvis steady
+1905,EX0049,MU0018,Stabilizer,3,Specific,Isometric,Light bracing while leaning back
+1906,EX0049,MU0052,Stabilizer,4,Specific,Isometric,Grip on handle to resist the body twisting under one-sided load
+1907,EX0052,MU0024,Primary,9,Specific,Isotonic,Prime mover; spinal flexion and extension through full range plus holds spine straight; limits the set
+1908,EX0052,MU0014,Primary,8,Specific,Isotonic,Hip extension raising torso; strong at top
+1909,EX0052,MU0013,Secondary,7,Specific,Isotonic,Hip extension at lengthened hip; long head most biased
+1910,EX0052,MU0011,Secondary,6,Specific,Isotonic,Hip extension assist; legs fixed straight so lengthened at hip
+1911,EX0052,MU0012,Secondary,6,Specific,Isotonic,Hip extension assist; same as other hamstring heads
+1912,EX0052,MU0025,Secondary,5,Specific,Isotonic,Assists spinal extension
+1913,EX0052,MU0015,Stabilizer,4,Specific,Isometric,Pelvis control on the pad
+1914,EX0052,MU0016,Stabilizer,3,Specific,Isometric,Light pelvis control
+1915,EX0052,MU0017,Secondary,4,Specific,Isotonic,Adductor magnus assists hip extension
+1916,EX0052,MU0018,Stabilizer,3,Specific,Isometric,Controls lowering and rounding at the bottom
+1917,EX0052,MU0052,Stabilizer,3,Specific,Isometric,Holding plate at chest; light and only if plate used
+1918,EX0053,MU0013,Primary,9,Specific,Isotonic,Knee flexors resist falling eccentrically near maximum; hamstrings fail first
+1919,EX0053,MU0012,Primary,9,Specific,Isotonic,Prime mover under eccentric load
+1920,EX0053,MU0011,Primary,8,Specific,Isotonic,Prime mover; slightly less than semitendinosus and biceps femoris at knee
+1921,EX0053,MU0005,Secondary,6,Specific,Isotonic,Gastrocnemius crosses knee and assists knee flexion; ankles anchored
+1922,EX0053,MU0014,Stabilizer,6,Specific,Isometric,Holds hips extended in the straight body line
+1923,EX0053,MU0024,Stabilizer,5,Specific,Isometric,Holds neutral spine as lever lengthens
+1924,EX0053,MU0018,Stabilizer,5,Specific,Isometric,Anti-extension; keeps ribs and pelvis aligned
+1925,EX0053,MU0022,Stabilizer,4,Specific,Isometric,Bracing for straight body line
+1926,EX0053,MU0006,Stabilizer,3,Specific,Isometric,Ankle stability against anchor; light
+1927,EX0053,MU0040,Secondary,4,Specific,Isotonic,Hand push to return; assistance not a limiter
+1928,EX0053,MU0036,Secondary,4,Specific,Isotonic,Catch and push off with hands
+1929,EX0053,MU0045,Secondary,4,Specific,Isotonic,Catch and push-off elbow extension
+1930,EX0053,MU0047,Secondary,4,Specific,Isotonic,Catch and push-off elbow extension
+1931,EX0053,MU0046,Secondary,3,Specific,Isotonic,Catch and push-off; shoulder near neutral so long head less
