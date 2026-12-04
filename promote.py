@@ -12,6 +12,7 @@ as given, so approve the worksheet (owner review, second pass) before running wi
 import argparse
 import csv
 import pathlib
+import shutil
 import subprocess
 import sys
 
@@ -56,9 +57,11 @@ def main():
         w.writerows(new)
     subprocess.run([sys.executable, str(ROOT / "build_preview.py")], check=True)
     subprocess.run([sys.executable, str(ROOT / "validate_data.py")], check=True)
-    try:
-        subprocess.run(["node", str(ROOT / "_test.js")], check=True)
-    except FileNotFoundError:
+    node = shutil.which("node") or next((p for p in ("/usr/local/opt/node@24/bin/node", "/opt/homebrew/bin/node")
+                                         if pathlib.Path(p).exists()), None)
+    if node:
+        subprocess.run([node, str(ROOT / "_test.js")], check=True)
+    else:
         print("WARNING: node not found, so _test.js did NOT run. Run it before pushing.")
     print("Applied. Review `git diff --stat`, then commit (do not push without the owner's yes).")
 
