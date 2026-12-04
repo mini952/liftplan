@@ -1666,3 +1666,27 @@ EM_ID,Exercise_ID,Muscle_ID,Muscle_Role,Intensity_Value,Intensity_Source,Contrac
 1665,EX0033,MU0015,Stabilizer,3,Specific,Isometric,Holds pelvis level on one leg; hand on upright helps
 1666,EX0033,MU0052,Stabilizer,3,Specific,Isometric,Light grip on the dumbbell; not limiting
 1667,EX0033,MU0024,Stabilizer,3,Specific,Isometric,Light spine support while standing with a side-held load
+1668,EX0031,MU0005,Primary,7,Specific,Isometric,Holds heel raised for 30s+ on one foot; soft knee bend slightly slackens gastrocnemius but still tiring
+1669,EX0031,MU0006,Primary,7,Specific,Isometric,Soft knee bend shifts load toward soleus; holds the raised heel against bodyweight on one foot
+1670,EX0031,MU0003,Stabilizer,6,Specific,Isometric,Continuous eversion control to balance on unstable Bosu on one foot
+1671,EX0031,MU0004,Stabilizer,6,Specific,Isometric,Continuous eversion control to balance on unstable Bosu on one foot
+1672,EX0031,MU0001,Stabilizer,6,Specific,Isometric,Controls inversion and arch while heel raised on unstable surface; assists plantarflexion
+1673,EX0031,MU0002,Stabilizer,5,Specific,Isometric,Co-contracts with calf to make balance corrections on the Bosu
+1674,EX0031,MU0015,Stabilizer,6,Specific,Isometric,Single-leg stance: holds pelvis level on unstable surface
+1675,EX0031,MU0016,Stabilizer,4,Specific,Isometric,Assists glute medius in single-leg pelvic control
+1676,EX0031,MU0014,Stabilizer,3,Specific,Isometric,Light hip extension and control of the standing hip
+1677,EX0031,MU0008,Stabilizer,4,Specific,Isometric,Holds the very soft knee bend against bodyweight
+1678,EX0031,MU0009,Stabilizer,4,Specific,Isometric,Holds the very soft knee bend; controls knee tracking
+1679,EX0031,MU0010,Stabilizer,4,Specific,Isometric,Holds the very soft knee bend against bodyweight
+1680,EX0031,MU0007,Stabilizer,3,Specific,Isometric,Light knee extension hold; also hip flexion of the forward free leg
+1681,EX0031,MU0017,Stabilizer,3,Specific,Isometric,Light frontal-plane control of the standing leg
+1682,EX0031,MU0025,Stabilizer,4,Specific,Isometric,Lateral trunk control over a single unstable base
+1683,EX0031,MU0021,Stabilizer,3,Specific,Isometric,Light anti-lateral-flexion and anti-rotation while balancing
+1684,EX0031,MU0022,Stabilizer,3,Specific,Isometric,Light bracing for trunk position during balance
+1685,EX0031,MU0024,Stabilizer,3,Specific,Isometric,Light spine support while standing
+1686,EX0031,MU0055,Stabilizer,3,Specific,Isometric,Holds the free leg diagonally in front; light hip flexion
+1687,EX0031,MU0054,Stabilizer,3,Specific,Isometric,Holds the free leg diagonally in front; light hip flexion
+1688,EX0037,MU0002,Primary,9,Specific,Isotonic,Only mover in a tibia raise; loaded dorsiflexion to failure one foot at a time
+1689,EX0037,MU0052,Stabilizer,4,Specific,Isometric,Grip on 30-50 lb dumbbell held for the set; moderate but does not limit
+1690,EX0037,MU0003,Stabilizer,3,Specific,Isometric,Light ankle control while the heel stays down
+1691,EX0037,MU0004,Stabilizer,3,Specific,Isometric,Light ankle control while the heel stays down
